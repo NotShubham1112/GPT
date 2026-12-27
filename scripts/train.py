@@ -96,7 +96,24 @@ def main() -> int:
                     "Run scripts/prepare_data.py first."
                 )
 
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        artifact_records = manifest.get("artifacts", {})
+        for artifact_path in (train_path, validation_path, tokenizer_path):
+            record = artifact_records.get(artifact_path.name)
+            if not isinstance(record, dict) or "sha256" not in record:
+                raise ValueError(
+                    f"Dataset manifest has no checksum for {artifact_path.name}."
+                )
+            actual_sha256 = sha256_file(artifact_path)
+            if actual_sha256 != record["sha256"]:
+                raise ValueError(
+                    f"Dataset artifact checksum mismatch for {artifact_path.name}: "
+                    f"expected {record['sha256']}, got {actual_sha256}."
+                )
+
         tokenizer = CharacterTokenizer.load(tokenizer_path)
+        if manifest.get("tokenizer", {}).get("vocabulary_size") != tokenizer.vocab_size:
+            raise ValueError("Tokenizer vocabulary size does not match dataset manifest.")
         train_text = train_path.read_text(encoding="utf-8")
         validation_text = validation_path.read_text(encoding="utf-8")
         train_token_ids = tokenizer.encode(train_text)

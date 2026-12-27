@@ -315,6 +315,7 @@ class Trainer:
         train_loss: float | None,
         validation_loss: float,
         grad_norm: float | None,
+        learning_rate: float | None = None,
     ) -> dict[str, Any]:
         now = time.monotonic()
         interval_seconds = max(now - self._last_log_time, 1e-12)
@@ -325,7 +326,11 @@ class Trainer:
             "step": self.global_step,
             "train_loss": train_loss,
             "validation_loss": validation_loss,
-            "learning_rate": self.optimizer.param_groups[0]["lr"],
+            "learning_rate": (
+                self.optimizer.param_groups[0]["lr"]
+                if learning_rate is None
+                else learning_rate
+            ),
             "gradient_norm": grad_norm,
             "elapsed_seconds": self.elapsed_before_resume + (now - self._started_at),
             "tokens_since_last_log": self._tokens_since_log,
@@ -378,6 +383,7 @@ class Trainer:
             grad_norm_tensor = nn.utils.clip_grad_norm_(
                 self.model.parameters(), self.config.grad_clip, error_if_nonfinite=False
             )
+            step_learning_rate = float(self.optimizer.param_groups[0]["lr"])
             grad_norm = float(grad_norm_tensor.detach().float().item())
             if not math.isfinite(grad_norm) and not self.scaler_enabled:
                 raise FloatingPointError("Gradient norm became non-finite.")
@@ -418,6 +424,7 @@ class Trainer:
                     / self.config.gradient_accumulation_steps,
                     validation_loss=validation_loss,
                     grad_norm=grad_norm,
+                    learning_rate=step_learning_rate,
                 )
                 if improved:
                     self.save_state("best.pt")
