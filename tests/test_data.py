@@ -87,21 +87,15 @@ class DatasetPreparationTests(unittest.TestCase):
             )
 
             self.assertEqual((output / "train.txt").read_text(encoding="utf-8"), text[:80])
-            self.assertEqual(
-                (output / "validation.txt").read_text(encoding="utf-8"), text[80:]
-            )
+            self.assertEqual((output / "validation.txt").read_text(encoding="utf-8"), text[80:])
             self.assertTrue((output / "tokenizer.json").is_file())
             self.assertTrue((output / "manifest.json").is_file())
 
-            saved_manifest = json.loads(
-                (output / "manifest.json").read_text(encoding="utf-8")
-            )
+            saved_manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(saved_manifest, manifest)
             self.assertEqual(manifest["dataset_name"], "test-corpus")
             self.assertEqual(manifest["tokenizer"]["vocabulary_size"], 10)
-            self.assertEqual(
-                manifest["preprocessing"]["split_method"], "contiguous_tail_holdout"
-            )
+            self.assertEqual(manifest["preprocessing"]["split_method"], "contiguous_tail_holdout")
 
     def test_empty_dataset_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

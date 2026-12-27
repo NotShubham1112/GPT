@@ -2,7 +2,7 @@
 
 A reproducible, well-documented implementation of a GPT-style, decoder-only language model using PyTorch.
 
-> **Project status:** Milestone 0 is verified on Windows and GitHub Actions. Milestone 1 now includes a character tokenizer, deterministic splitting, next-token batch construction, and a checksum-verified dataset preparation pipeline. GPT model implementation, training, generation, and evaluation remain planned.
+> **Project status:** Milestones 0 and 1 are verified. Milestone 2 adds the decoder-only GPT model with tests and architecture documentation. Training, generation, evaluation, and checkpoints remain planned work.
 
 The goal is to understand and implement the complete language-modeling workflow—not just produce text from a Transformer: data preparation, tokenization, model architecture, training, checkpointing, generation, evaluation, and reproducible experiments.
 
@@ -49,7 +49,7 @@ uvx --from ruff==0.17.7 ruff check .
 uvx --from ruff==0.17.7 ruff format --check .
 ```
 
-The initial environment intentionally has no PyTorch dependency yet. Milestones 0 and 1 use only the Python standard library; PyTorch will be added and locked when the GPT model implementation begins.
+PyTorch (2.16.0) and NumPy are locked runtime dependencies as of Milestone 2. CPU execution is supported; no GPU-specific configuration is required for the unit tests.
 
 ## Project goals
 
@@ -382,13 +382,13 @@ The project progresses through the following milestones. Check an item only when
 
 ### Milestone 2 — GPT model
 
-- [ ] Implement token and position embeddings.
-- [ ] Implement causal self-attention and multi-head attention.
-- [ ] Implement the feed-forward network.
-- [ ] Implement the Transformer block and decoder-only GPT model.
-- [ ] Implement next-token logits and language-model loss.
-- [ ] Add shape, causal-mask, and forward-pass tests.
-- [ ] Document equations, tensor shapes, and architecture decisions.
+- [x] Implement token and position embeddings.
+- [x] Implement causal self-attention and multi-head attention.
+- [x] Implement the feed-forward network.
+- [x] Implement the Transformer block and decoder-only GPT model.
+- [x] Implement next-token logits and language-model loss.
+- [x] Add shape, causal-mask, and forward-pass tests.
+- [x] Document equations, tensor shapes, and architecture decisions.
 
 **Exit criteria:** A small model passes unit tests and a forward/backward pass on a tiny batch.
 
@@ -577,8 +577,8 @@ These references provide the conceptual foundation. They are not dependencies an
 
 ## Current status
 
-**Milestone 0 — Repository foundation:** Verified by the user's Windows PowerShell run and GitHub Actions on Python 3.11, 3.12, and 3.13.
+- **Milestone 0 — Repository foundation:** Verified by the user's Windows PowerShell run and GitHub Actions on Python 3.11, 3.12, and 3.13.
+- **Milestone 1 — Data and tokenizer:** Implemented and verified locally. Tiny Shakespeare was downloaded and checksum-verified (1,115,394 characters, 65-character vocabulary); the processed train/validation splits, tokenizer, and manifest were written successfully.
+- **Milestone 2 — GPT model:** Implemented and verified locally. On Windows 11 with Python 3.13.12 and PyTorch 2.16.0 (CPU), all 45 unit tests pass, including forward and backward passes on a tiny batch; Ruff lint and formatting checks pass. Architecture details are in [docs/architecture.md](docs/architecture.md).
 
-**Milestone 1 — Data and tokenizer:** Implementation is committed. It includes a character-level tokenizer, versioned tokenizer serialization, deterministic contiguous splitting, next-token input/target batch sampling, a pinned Tiny Shakespeare downloader with SHA-256 verification, generated-artifact manifests, and unit tests. The first full dataset download and preparation should now be run locally using the command above.
-
-The GPT architecture, PyTorch training loop, generation, evaluation, checkpoints, and benchmark results are not implemented yet. The next task after validating the data artifacts is **Milestone 2: GPT model implementation**.
+The training loop, checkpointing, generation, evaluation, and experiments are not implemented yet. The next task is **Milestone 3: training and checkpoints**. See [docs/architecture.md](docs/architecture.md) for model equations, tensor shapes, and design decisions.

@@ -32,9 +32,7 @@ def download_source(url: str, expected_sha256: str) -> bytes:
         raise RuntimeError(f"Could not download dataset from {url}: {error}") from error
 
     if len(content) > MAX_DOWNLOAD_BYTES:
-        raise ValueError(
-            f"Downloaded file exceeds the {MAX_DOWNLOAD_BYTES}-byte safety limit."
-        )
+        raise ValueError(f"Downloaded file exceeds the {MAX_DOWNLOAD_BYTES}-byte safety limit.")
 
     actual_sha256 = sha256_bytes(content)
     if actual_sha256 != expected_sha256:
