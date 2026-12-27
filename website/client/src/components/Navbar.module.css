@@ -1,0 +1,218 @@
+/* NAV */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-solid);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 64px;
+}
+
+.logo {
+  flex: 0 0 auto;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.logoOpen {
+  color: var(--text);
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.navButton {
+  position: relative;
+  height: 36px;
+  padding: 0 10px;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.navUnderline {
+  position: absolute;
+  right: 8px;
+  bottom: 1px;
+  left: 8px;
+  height: 2px;
+  background: var(--motion-blue-bright);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.42);
+}
+
+.btnDownload {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  background: var(--text) !important;
+  color: var(--bg) !important;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btnDownload:hover {
+  background: var(--motion-blue) !important;
+  color: #fff !important;
+  box-shadow:
+    0 0 0 1px rgba(59, 130, 246, 0.55),
+    0 8px 24px -6px rgba(37, 99, 235, 0.45) !important;
+}
+
+.btnDownload svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mobileMenuTrigger,
+.mobileMenu {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .nav {
+    padding: 0 24px;
+    gap: 16px;
+  }
+
+  .navLinks {
+    gap: 2px;
+  }
+
+  .navButton {
+    padding: 0 7px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    min-height: 60px;
+    padding: 0 16px;
+    gap: 8px;
+  }
+
+  .navLinks {
+    display: none;
+  }
+
+  .btnDownload {
+    margin-left: auto;
+    min-height: 40px;
+    padding: 0 12px;
+  }
+
+  .repoLabel {
+    display: none;
+  }
+
+  .btnDownload svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mobileMenuTrigger {
+    display: inline-flex;
+    min-width: 40px;
+    min-height: 40px;
+    color: var(--text);
+  }
+
+  .mobileMenu {
+    display: flex;
+    width: min(88vw, 360px);
+    padding: 0;
+    gap: 0;
+    border-color: var(--border-solid);
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .mobileMenuHeader {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--border-solid);
+    text-align: left;
+  }
+
+  .mobileMenuTitle {
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .mobileMenuDescription {
+    max-width: 230px;
+    color: var(--text-secondary);
+    font-family: var(--font);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .mobileNavList {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 16px;
+  }
+
+  .mobileNavButton {
+    justify-content: flex-start;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .mobileNavButton:hover {
+    background: transparent !important;
+    color: #60a5fa !important;
+  }
+
+  .mobileMenuFooter {
+    margin-top: auto;
+    padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border-solid);
+  }
+
+  .mobileRepoLink {
+    width: 100%;
+    min-height: 48px;
+    border-radius: var(--radius);
+    background: var(--text) !important;
+    color: var(--bg) !important;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .mobileRepoLink:hover {
+    background: var(--motion-blue) !important;
+    color: #fff !important;
+  }
+}

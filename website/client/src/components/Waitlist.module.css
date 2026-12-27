@@ -1,0 +1,111 @@
+/* WAITLIST */
+.sectionWaitlist {
+  padding: 80px 0;
+}
+
+.sectionWaitlist h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.waitlistSub {
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 32px;
+}
+
+.emailForm {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-input);
+  overflow: hidden;
+  max-width: 720px;
+  background: var(--bg-elevated);
+}
+
+.emailInput {
+  flex: 1;
+  background: var(--bg-elevated);
+  border: none;
+  outline: none;
+  padding: 18px 24px;
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--text);
+  min-width: 0;
+}
+
+.emailInput::placeholder {
+  color: var(--text-secondary);
+}
+
+.btnSubscribe {
+  height: auto;
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 18px 24px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: 0;
+}
+
+.btnSubscribe:hover {
+  background: #e8e5e5;
+}
+
+.btnSubscribe svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 520px) {
+  .emailForm {
+    flex-direction: column;
+  }
+
+  .btnSubscribe {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sectionWaitlist {
+    padding: 48px 0 calc(48px + env(safe-area-inset-bottom));
+  }
+
+  .sectionWaitlist h2 {
+    margin-bottom: 12px;
+  }
+
+  .waitlistSub {
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .emailForm {
+    width: 100%;
+    max-width: none;
+    flex-direction: column;
+  }
+
+  .emailInput {
+    min-height: 52px;
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .btnSubscribe {
+    min-height: 52px;
+    padding: 0 18px;
+    font-size: 13px;
+  }
+}
