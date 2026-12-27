@@ -49,10 +49,8 @@ def _load_config(path: Path) -> dict[str, Any]:
     required = {"model", "training", "data", "run"}
     if set(payload) != required:
         expected_sections = ", ".join(sorted(required))
-        raise ValueError(
-            "Configuration must contain exactly these sections: "
-            f"{expected_sections}."
-        )
+        message = "Configuration must contain exactly these sections: "
+        raise ValueError(message + f"{expected_sections}.")
     if any(not isinstance(payload[name], dict) for name in required):
         raise ValueError("Each configuration section must be a TOML table.")
     return payload
