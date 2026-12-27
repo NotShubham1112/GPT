@@ -89,7 +89,9 @@ def prepare_gpt2_dataset(
     validation_count = max(1, int(token_count * validation_fraction))
     train_count = token_count - validation_count
     if train_count < 1:
-        raise ValueError("Corpus is too small to produce non-empty train and validation splits.")
+        raise ValueError(
+            "Corpus is too small to produce non-empty train and validation splits."
+        )
     split_index = train_count
 
     destination = Path(output_dir)
