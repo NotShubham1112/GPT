@@ -108,7 +108,8 @@ def prepare_gpt2_dataset(
                 np.asarray(encoded, dtype="<u2").tofile(stream)
                 written_tokens += len(encoded)
         if written_tokens != token_count or any(
-            _sha256(path) != record["sha256"] for path, record in zip(paths, source_records)
+            _sha256(path) != record["sha256"]
+            for path, record in zip(paths, source_records, strict=True)
         ):
             raise RuntimeError(
                 "Source files changed during preparation; dataset was not finalized."
