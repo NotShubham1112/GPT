@@ -115,9 +115,7 @@ class GPT2LMHeadModel(nn.Module):
         self.wte = nn.Embedding(self.config.vocab_size, self.config.embedding_dim)
         self.wpe = nn.Embedding(self.config.context_length, self.config.embedding_dim)
         self.drop = nn.Dropout(self.config.embedding_dropout)
-        self.h = nn.ModuleList(
-            [GPT2Block(self.config) for _ in range(self.config.num_layers)]
-        )
+        self.h = nn.ModuleList([GPT2Block(self.config) for _ in range(self.config.num_layers)])
         self.ln_f = nn.LayerNorm(
             self.config.embedding_dim,
             eps=self.config.layer_norm_epsilon,
