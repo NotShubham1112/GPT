@@ -2,7 +2,7 @@
 
 A reproducible, well-documented implementation of a GPT-style, decoder-only language model using PyTorch.
 
-> **Project status:** Milestones 0–4 are implemented and verified locally. The repository includes the data/tokenizer pipeline, the decoder-only GPT model, resumable training and checkpoints, autoregressive generation, held-out evaluation with fixed-prompt comparison, and tests. Subword tokenization and controlled experiments remain planned work.
+> **Project status:** The original character-level workflow (Milestones 0–4) is implemented. A separate GPT-2 124M path now includes the canonical tokenizer, reference architecture, and local-text-to-token-stream preparation. GPT-2 training integration, resumable checkpoints, evaluation, and measured optimization experiments remain in progress.
 
 The goal is to understand and implement the complete language-modeling workflow—not just produce text from a Transformer: data preparation, tokenization, model architecture, training, checkpointing, generation, evaluation, and reproducible experiments.
 
@@ -62,7 +62,7 @@ uvx --from ruff==0.17.7 ruff format --check .
 
 PyTorch (2.16.0) and NumPy are locked runtime dependencies as of Milestone 2. CPU execution is supported; no GPU-specific configuration is required for the unit tests.
 
-## Architecture diagrams
+## GPT-2 124M path\n\nThe GPT-2-specific tokenizer and architecture are implemented separately from the character-level baseline. To prepare local UTF-8 corpus shards, install the optional tokenizer dependency and follow [GPT-2 dataset preparation](docs/gpt2-data.md). The preparation command writes checksummed uint16 token streams and a provenance manifest. It does not download FineWeb-Edu or perform corpus filtering/deduplication. See the [GPT-2 124M plan](docs/gpt2-124m.md) for the training and experiment gates.\n\n## Architecture diagrams
 
 The diagrams below show the implemented data pipeline, tokenization and batching flow, and Transformer block. Their SVG sources are in [`docs/images/`](docs/images/).
 
@@ -99,7 +99,7 @@ The repository should be useful to both a learner studying language models and a
 
 - A GPT-style decoder-only Transformer.
 - Explicit, readable implementations of embeddings, causal self-attention, multi-head attention, feed-forward layers, Transformer blocks, and the language-model head.
-- A simple baseline tokenizer, followed by a documented subword-tokenizer implementation or integration.
+- A character-level baseline tokenizer and a separate GPT-2 byte-level BPE tokenizer.
 - Dataset download, validation, preprocessing, encoding, and train/validation splitting.
 - A configurable training loop with loss reporting and checkpointing.
 - Autoregressive text generation and sampling strategies.
