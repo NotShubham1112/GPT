@@ -21,7 +21,9 @@ uv run python -m unittest discover -s tests -v
 uv run python scripts/prepare_data.py
 ~~~
 
-The script downloads a commit-pinned text file, verifies its SHA-256 digest, and creates data/raw/ and data/processed/ artifacts. Subsequent runs reuse the raw file only if its checksum still matches.
+The script downloads a commit-pinned text file, verifies its SHA-256 digest, and creates
+data/raw/ and data/processed/ artifacts. Subsequent runs reuse the raw file only if
+its checksum still matches.
 
 ## Train the starter GPT
 
@@ -29,7 +31,8 @@ The script downloads a commit-pinned text file, verifies its SHA-256 digest, and
 uv run python scripts/train.py --config configs/tiny.toml
 ~~~
 
-The default training run writes resolved_config.json, metrics.jsonl, and checkpoints under runs/tiny-shakespeare/. Local run artifacts are ignored by Git.
+The default training run writes resolved_config.json, metrics.jsonl, and checkpoints
+under runs/tiny-shakespeare/. Local run artifacts are ignored by Git.
 
 Resume from the last checkpoint:
 
@@ -43,7 +46,17 @@ To run a short CPU smoke experiment without changing the tracked config:
 uv run python scripts/train.py --config configs/tiny.toml --device cpu --max-steps 10 --warmup-steps 0 --run-dir runs/cpu-smoke
 ~~~
 
-The exact model, training, data and output configuration is described in [training.md](training.md).
+## Generate text
+
+Use the checkpoint and tokenizer produced by the same training run:
+
+~~~powershell
+uv run python scripts/generate.py --checkpoint runs/tiny-shakespeare/checkpoints/best.pt --tokenizer data/processed/tokenizer.json --prompt "ROMEO: " --max-new-tokens 200 --temperature 0.8 --top-k 20 --seed 1337
+~~~
+
+Add --output runs/tiny-shakespeare/samples/romeo.json to save generated text and
+decoding metadata. See generation.md for sampling, checkpoint compatibility, and
+security notes.
 
 ## Verify the generated files
 
@@ -51,11 +64,15 @@ Inspect:
 
 - data/processed/manifest.json for source and split metadata.
 - data/processed/tokenizer.json for the exact vocabulary and token-ID order.
-- runs/tiny-shakespeare/resolved_config.json for model, optimizer, device, precision, and data fingerprints.
+- runs/tiny-shakespeare/resolved_config.json for model, optimizer, device, precision,
+  and data fingerprints.
 - runs/tiny-shakespeare/metrics.jsonl for step-wise training and validation measurements.
-- runs/tiny-shakespeare/checkpoints/last.pt and best.pt for resumable and best-validation model states.
+- runs/tiny-shakespeare/checkpoints/last.pt and best.pt for resumable and best-validation
+  model states.
 
-The preparation process is deterministic for identical source bytes and command-line arguments. Training additionally records random seeds and RNG state, but bit-for-bit identity across different hardware and software stacks is not guaranteed.
+The preparation process is deterministic for identical source bytes and command-line
+arguments. Training additionally records random seeds and RNG state, but bit-for-bit
+identity across different hardware and software stacks is not guaranteed.
 
 ## Test and quality checks
 

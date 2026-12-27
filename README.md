@@ -2,7 +2,7 @@
 
 A reproducible, well-documented implementation of a GPT-style, decoder-only language model using PyTorch.
 
-> **Project status:** Milestones 0–2 are implemented and verified locally. The repository includes the data/tokenizer pipeline, the decoder-only GPT model, tests, and architecture diagrams. Training, generation, evaluation, and checkpoints remain planned work.
+> **Project status:** Milestones 0–3 are implemented and verified. Autoregressive generation with temperature/top-k sampling and a checkpoint-based CLI is implemented on the generation feature branch; evaluation tooling remains in progress.
 
 The goal is to understand and implement the complete language-modeling workflow—not just produce text from a Transformer: data preparation, tokenization, model architecture, training, checkpointing, generation, evaluation, and reproducible experiments.
 
@@ -48,6 +48,9 @@ uv run python scripts/prepare_data.py
 
 # Train the starter GPT configuration (writes to ignored runs/).
 uv run python scripts/train.py --config configs/tiny.toml
+
+# Generate from a trained checkpoint (after training completes).
+uv run python scripts/generate.py --checkpoint runs/tiny-shakespeare/checkpoints/best.pt --tokenizer data/processed/tokenizer.json --prompt "ROMEO: " --max-new-tokens 200 --temperature 0.8 --top-k 20 --seed 1337
 
 # Run the same lint and formatting checks used in CI.
 uvx --from ruff==0.17.7 ruff check .
@@ -431,11 +434,11 @@ The project progresses through the following milestones. Check an item only when
 
 ### Milestone 4 — Generation and evaluation
 
-- [ ] Implement autoregressive generation.
-- [ ] Implement temperature and top-k sampling; add top-p only with tests and documentation.
-- [ ] Add checkpoint-based generation CLI.
+- [x] Implement autoregressive generation with context-window cropping.
+- [x] Implement temperature and top-k sampling with deterministic seeded sampling.
+- [x] Add checkpoint-based generation CLI with tokenizer fingerprint validation.
 - [ ] Add evaluation CLI and documented metrics.
-- [ ] Save sample outputs with prompts and decoding settings.
+- [x] Support saving sample outputs with prompts and decoding settings.
 
 **Exit criteria:** Another developer can load a documented checkpoint, generate text, and reproduce the reported evaluation procedure.
 
@@ -488,6 +491,7 @@ As the project grows, maintain:
 | `docs/dataset.md` | Data source, license, preparation, validation, split, and provenance. |
 | `data/README.md` | Starter corpus source, licensing caveats, generated files, and data management. |
 | `docs/training.md` | Objective, optimizer, schedule, precision, checkpointing, and logs. |
+| `docs/generation.md` | Checkpoint loading, sampling, generation CLI, reproducibility, and limitations. |
 | `docs/evaluation.md` | Metrics, evaluation protocol, sampling, and known limitations. |
 | `docs/reproduction.md` | Exact environment setup and commands to reproduce a run. |
 | `docs/decisions/` | Significant architecture and engineering decisions. |
@@ -604,7 +608,10 @@ These references provide the conceptual foundation. They are not dependencies an
 ## Current status
 
 - **Milestone 0 — Repository foundation:** Verified by the user's Windows PowerShell run and GitHub Actions on Python 3.11, 3.12, and 3.13.
-- **Milestone 1 — Data and tokenizer:** Implemented and verified locally. Tiny Shakespeare was downloaded and checksum-verified (1,115,394 characters, 65-character vocabulary); the processed train/validation splits, tokenizer, and manifest were written successfully.
-- **Milestone 2 — GPT model:** Implemented and verified locally. On Windows 11 with Python 3.13.12 and PyTorch 2.16.0 (CPU), all 45 unit tests pass, including forward and backward passes on a tiny batch; Ruff lint and formatting checks pass. Architecture details are in [docs/architecture.md](docs/architecture.md), and the diagrams are in [Architecture diagrams](#architecture-diagrams).
+- **Milestone 1 — Data and tokenizer:** Implemented and verified locally. Tiny Shakespeare was checksum-verified and processed into train/validation splits, a character tokenizer, and a provenance manifest.
+- **Milestone 2 — GPT model:** Implemented and verified locally, including causal masking, forward/backward behavior, and architecture documentation.
+- **Milestone 3 — Training and checkpoints:** Implemented and verified locally. The user completed a 10-step CPU smoke run with checkpoint and metrics artifacts; CI passed on Python 3.11, 3.12, and 3.13 at commit cd3de6f.
+- **Generation feature branch:** Autoregressive generation, temperature/top-k sampling, checkpoint loading with tokenizer checksum validation, and JSON sample metadata are implemented. This branch is awaiting automated CI and a local end-to-end generation run.
+- **Milestone 4 — Evaluation:** Not complete; evaluation CLI and documented held-out metrics remain planned.
 
-The training loop, checkpointing, generation, evaluation, and experiments are not implemented yet. The next task is **Milestone 3: training and checkpoints**. See [docs/architecture.md](docs/architecture.md) for model equations, tensor shapes, and design decisions.
+See [docs/architecture.md](docs/architecture.md), [docs/training.md](docs/training.md), and [docs/generation.md](docs/generation.md) for implementation details and limitations.
