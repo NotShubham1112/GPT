@@ -71,6 +71,8 @@ class Trainer:
             raise ValueError(
                 "sequence_length cannot exceed the model context_length."
             )
+        if model.config != model_config:
+            raise ValueError("The supplied model and model_config do not match.")
         if model_config.vocab_size <= 1:
             raise ValueError("The model vocabulary must contain at least two tokens.")
 
@@ -376,6 +378,8 @@ class Trainer:
                 self.model.parameters(), self.config.grad_clip, error_if_nonfinite=False
             )
             grad_norm = float(grad_norm_tensor.detach().float().item())
+            if not math.isfinite(grad_norm) and not self.scaler_enabled:
+                raise FloatingPointError("Gradient norm became non-finite.")
 
             old_scale = self.scaler.get_scale()
             self.scaler.step(self.optimizer)

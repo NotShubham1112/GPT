@@ -30,6 +30,10 @@ checkpoints/*
 experiments/results/*
 !experiments/results/.gitkeep
 
+# Local training runs, metrics, and checkpoint artifacts
+runs/*
+!runs/.gitkeep
+
 # Model weights and checkpoint formats
 *.pt
 *.pth

@@ -64,8 +64,12 @@ class TrainingConfig:
             if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
                 raise ValueError(f"{name} must be a non-negative number, got {value!r}.")
 
-        if not 0.0 <= self.min_lr_ratio <= 1.0:
-            raise ValueError("min_lr_ratio must be in [0, 1].")
+        if (
+            isinstance(self.min_lr_ratio, bool)
+            or not isinstance(self.min_lr_ratio, (int, float))
+            or not 0.0 <= self.min_lr_ratio <= 1.0
+        ):
+            raise ValueError("min_lr_ratio must be a number in [0, 1].")
         for name in ("beta1", "beta2"):
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, (int, float)):

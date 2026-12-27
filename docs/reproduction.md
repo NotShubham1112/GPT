@@ -1,4 +1,4 @@
-# Reproducing the data preparation pipeline
+# Reproducing the GPT project
 
 ## Requirements
 
@@ -23,15 +23,39 @@ uv run python scripts/prepare_data.py
 
 The script downloads a commit-pinned text file, verifies its SHA-256 digest, and creates data/raw/ and data/processed/ artifacts. Subsequent runs reuse the raw file only if its checksum still matches.
 
+## Train the starter GPT
+
+~~~powershell
+uv run python scripts/train.py --config configs/tiny.toml
+~~~
+
+The default training run writes resolved_config.json, metrics.jsonl, and checkpoints under runs/tiny-shakespeare/. Local run artifacts are ignored by Git.
+
+Resume from the last checkpoint:
+
+~~~powershell
+uv run python scripts/train.py --config configs/tiny.toml --resume
+~~~
+
+To run a short CPU smoke experiment without changing the tracked config:
+
+~~~powershell
+uv run python scripts/train.py --config configs/tiny.toml --device cpu --max-steps 10 --run-dir runs/cpu-smoke
+~~~
+
+The exact model, training, data and output configuration is described in [training.md](training.md).
+
 ## Verify the generated files
 
 Inspect:
 
 - data/processed/manifest.json for source and split metadata.
 - data/processed/tokenizer.json for the exact vocabulary and token-ID order.
-- The artifact SHA-256 values in the manifest.
+- runs/tiny-shakespeare/resolved_config.json for model, optimizer, device, precision, and data fingerprints.
+- runs/tiny-shakespeare/metrics.jsonl for step-wise training and validation measurements.
+- runs/tiny-shakespeare/checkpoints/last.pt and best.pt for resumable and best-validation model states.
 
-The preparation process is deterministic for identical source bytes and command-line arguments. File checksums should therefore match across operating systems.
+The preparation process is deterministic for identical source bytes and command-line arguments. Training additionally records random seeds and RNG state, but bit-for-bit identity across different hardware and software stacks is not guaranteed.
 
 ## Test and quality checks
 
@@ -40,5 +64,3 @@ uv run python -m unittest discover -s tests -v
 uvx --from ruff==0.17.7 ruff check .
 uvx --from ruff==0.17.7 ruff format --check .
 ~~~
-
-No model training or PyTorch installation is required for this milestone.

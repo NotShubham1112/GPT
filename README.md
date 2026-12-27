@@ -46,6 +46,9 @@ uv run python -m unittest discover -s tests -v
 # Download and prepare the Tiny Shakespeare starter corpus.
 uv run python scripts/prepare_data.py
 
+# Train the starter GPT configuration (writes to ignored runs/).
+uv run python scripts/train.py --config configs/tiny.toml
+
 # Run the same lint and formatting checks used in CI.
 uvx --from ruff==0.17.7 ruff check .
 uvx --from ruff==0.17.7 ruff format --check .
@@ -417,14 +420,14 @@ The project progresses through the following milestones. Check an item only when
 
 ### Milestone 3 — Training and checkpoints
 
-- [ ] Implement a configurable training loop.
-- [ ] Add optimizer and learning-rate scheduling.
-- [ ] Add validation-loss measurement.
-- [ ] Add gradient clipping and optional mixed precision where supported.
-- [ ] Add checkpoint saving and training resumption.
-- [ ] Log resolved configs, environment details, and training metrics.
+- [x] Implement a configurable training loop driven by TOML configuration.
+- [x] Add AdamW optimizer and warmup + cosine learning-rate scheduling.
+- [x] Add sampled validation-loss measurement.
+- [x] Add gradient clipping, gradient accumulation, and optional CUDA mixed precision.
+- [x] Add atomic checkpoint saving and training resumption with optimizer, scheduler, scaler, and RNG states.
+- [x] Log resolved configs, environment details, data fingerprints, and training metrics.
 
-**Exit criteria:** A short training run completes, saves a checkpoint, resumes from it, and records enough metadata to interpret the run.
+**Exit criteria:** A short training run completes, saves a checkpoint, resumes from it, and records enough metadata to interpret the run. CI and a local Windows smoke run must pass before this milestone is marked verified.
 
 ### Milestone 4 — Generation and evaluation
 
