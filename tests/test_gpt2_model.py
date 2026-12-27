@@ -157,6 +157,8 @@ class GPT2LMHeadModelTests(unittest.TestCase):
             self.model(input_ids, torch.tensor([[1, 2, 3, self.config.vocab_size]]))
         with self.assertRaises(ValueError):
             self.model(input_ids, torch.full_like(input_ids, -100))
+        with self.assertRaisesRegex(ValueError, "next-token target"):
+            self.model(input_ids, torch.tensor([[2, -100, -100, -100]]))
 
     def test_labels_require_at_least_two_input_tokens(self) -> None:
         with self.assertRaisesRegex(ValueError, "at least 2"):
