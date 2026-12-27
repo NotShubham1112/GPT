@@ -42,7 +42,9 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path("data/processed/tokenizer.json"),
         help="Tokenizer JSON used to train the checkpoint.",
     )
-    parser.add_argument("--prompt", required=True, help="Prompt characters must be in the vocabulary.")
+    parser.add_argument(
+        "--prompt", required=True, help="Prompt characters must be in the vocabulary."
+    )
     parser.add_argument("--max-new-tokens", type=int, default=200)
     parser.add_argument("--temperature", type=float, default=1.0)
     parser.add_argument("--top-k", type=int, help="Keep only the k most likely next tokens.")
