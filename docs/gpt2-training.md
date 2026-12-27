@@ -65,3 +65,27 @@ the user's responsibility and must be recorded before research claims.
 This milestone establishes a GPT-2 training path. It does not claim that mixed
 precision, gradient accumulation, or any optimizer configuration improves
 throughput or quality. Those require controlled benchmarks on the target GPU.
+
+
+## Generation and held-out evaluation
+
+After a GPT-2 training run has produced a checkpoint, use the separate GPT-2
+inference and evaluation commands documented in
+[GPT-2 generation and held-out evaluation](gpt2-generation-evaluation.md).
+
+Generate a continuation:
+
+~~~powershell
+uv run python scripts/generate_gpt2.py --checkpoint runs/gpt2-124m/checkpoints/best.pt --prompt "The future of artificial intelligence" --max-new-tokens 100 --temperature 0.8 --top-k 50 --seed 1337
+~~~
+
+Evaluate the checkpoint against the verified validation token stream:
+
+~~~powershell
+uv run python scripts/evaluate_gpt2.py --checkpoint runs/gpt2-124m/checkpoints/best.pt --config configs/gpt2-evaluation.toml --data-dir data/gpt2 --output runs/gpt2-124m/evaluation.json
+~~~
+
+Both paths verify the tokenizer metadata fingerprint stored by training. Evaluation
+also verifies the dataset manifest fingerprint and binary artifact checksums. The
+evaluation protocol defaults to the complete validation stream; use
+--max-eval-batches for a capped smoke evaluation.

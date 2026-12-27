@@ -2,7 +2,7 @@
 
 A reproducible, well-documented implementation of a GPT-style, decoder-only language model using PyTorch.
 
-> **Project status:** The original character-level workflow (Milestones 0–4) is implemented. The separate GPT-2 124M path now includes the canonical tokenizer, reference architecture, deterministic token-stream preparation, and a tested training/checkpoint path. GPT-2 generation/evaluation integration and measured optimization experiments remain outstanding.
+> **Project status:** The original character-level workflow (Milestones 0–4) is implemented. The separate GPT-2 124M path includes the canonical tokenizer, reference architecture, deterministic token-stream preparation, a tested training/checkpoint path, checkpoint-based generation, and deterministic held-out evaluation. GPU profiling and measured optimization experiments remain outstanding.
 
 The goal is to understand and implement the complete language-modeling workflow—not just produce text from a Transformer: data preparation, tokenization, model architecture, training, checkpointing, generation, evaluation, and reproducible experiments.
 

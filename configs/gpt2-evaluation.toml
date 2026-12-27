@@ -1,0 +1,16 @@
+# Reproducible GPT-2 held-out evaluation and fixed-prompt generation protocol.
+# Omit max_eval_batches to evaluate every complete target window in validation.bin.
+
+prompts = [
+  "The future of artificial intelligence",
+  "In a distant land",
+  "Once upon a time",
+]
+
+[protocol]
+batch_size = 1
+sequence_length = 256
+max_new_tokens = 100
+temperature = 0.8
+top_k = 50
+seed = 1337
