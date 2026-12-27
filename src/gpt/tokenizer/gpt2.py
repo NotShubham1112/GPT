@@ -105,9 +105,7 @@ class GPT2Tokenizer:
         validated: list[int] = []
         for token_id in token_ids:
             if isinstance(token_id, bool) or not isinstance(token_id, int):
-                raise TypeError(
-                    f"Token IDs must be integers, got {type(token_id).__name__}."
-                )
+                raise TypeError(f"Token IDs must be integers, got {type(token_id).__name__}.")
             if token_id < 0 or token_id >= GPT2Tokenizer.vocab_size:
                 raise ValueError(
                     f"Token ID {token_id} is outside the valid range "
