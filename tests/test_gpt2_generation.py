@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import dataclasses
 import tempfile
-import torch
 import unittest
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
+
+import torch
 
 from gpt.config import GPT2Config
 from gpt.gpt2_generation import (
