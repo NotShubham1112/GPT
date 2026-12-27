@@ -221,6 +221,31 @@ class FineWebEduPipelineTests(unittest.TestCase):
                 man_a["stats"]["validation_tokens"], man_b["stats"]["validation_tokens"]
             )
 
+    def test_interrupted_preprocessing_leaves_no_manifest_or_shards(self) -> None:
+        def failing_stream():
+            for i in range(10):
+                yield {
+                    "id": f"doc-{i}",
+                    "text": f"Educational paragraph {i}. " * 4,
+                    "score": 3.0,
+                    "language": "en",
+                }
+            raise RuntimeError("Simulated interruption mid-stream")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(RuntimeError):
+                prepare_fineweb_edu_dataset(
+                    tmp,
+                    records=failing_stream(),
+                    filter_config=FineWebEduFilterConfig(min_chars=10),
+                    validation_fraction=0.25,
+                    split_seed=99,
+                    shard_size_tokens=100,
+                    tokenizer=_FakeGPT2Tokenizer(),
+                )
+            remaining = sorted(p.name for p in Path(tmp).iterdir())
+            self.assertEqual(remaining, [])
+
 
 if __name__ == "__main__":
     unittest.main()
