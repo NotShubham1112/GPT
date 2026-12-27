@@ -42,9 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"))
     parser.add_argument("--max-steps", type=int, help="Override max_steps in the config.")
-    parser.add_argument(
-        "--warmup-steps", type=int, help="Override warmup_steps in the config."
-    )
+    parser.add_argument("--warmup-steps", type=int, help="Override warmup_steps in the config.")
     parser.add_argument("--run-dir", type=Path, help="Override the configured output directory.")
     return parser
 
