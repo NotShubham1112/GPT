@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gpt-from-scratch"
+version = "0.1.0"
+description = "A reproducible, educational GPT-style language model implemented with PyTorch."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+authors = [{ name = "Shubham Kambli" }]
+keywords = ["deep-learning", "gpt", "language-model", "pytorch", "transformers"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gpt"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.uv]
+required-version = ">=0.10.0"
+package = true

@@ -2,7 +2,7 @@
 
 A reproducible, well-documented implementation of a GPT-style, decoder-only language model using PyTorch.
 
-> **Project status:** Initial documentation and repository charter. The model, training pipeline, CLI, and tests are planned work and are not implemented yet.
+> **Project status:** Foundation milestone complete. The package scaffold, locked environment, smoke test, and CI quality checks are in place. The GPT model, dataset pipeline, training, generation, and evaluation are planned work and are not implemented yet.
 
 The goal is to understand and implement the complete language-modeling workflow—not just produce text from a Transformer: data preparation, tokenization, model architecture, training, checkpointing, generation, evaluation, and reproducible experiments.
 
@@ -25,6 +25,28 @@ The goal is to understand and implement the complete language-modeling workflow�
 - [References](#references)
 
 ---
+
+## Getting started
+
+This repository supports Python 3.11–3.13 and uses [uv](https://docs.astral.sh/uv/) for environment and dependency management.
+
+```bash
+# Install uv first: https://docs.astral.sh/uv/getting-started/installation/
+git clone https://github.com/NotShubham1112/GPT.git
+cd GPT
+
+# Create the environment and install the project from the lockfile.
+uv sync --locked
+
+# Run the smoke tests.
+uv run python -m unittest discover -s tests -v
+
+# Run the same lint and formatting checks used in CI.
+uvx --from ruff==0.17.7 ruff check .
+uvx --from ruff==0.17.7 ruff format --check .
+```
+
+The initial environment intentionally has no PyTorch dependency yet. PyTorch will be added and locked when the model implementation milestone begins, so the foundation checks stay lightweight.
 
 ## Project goals
 
@@ -227,7 +249,7 @@ Using standard PyTorch components such as \`nn.Module\`, \`nn.Embedding\`, \`nn.
 - Use \`pyproject.toml\` as the dependency and project configuration source.
 - Use \`uv\` to manage the environment and lock dependencies in \`uv.lock\`.
 - Do not manually edit the lockfile; regenerate it with the appropriate \`uv\` command after dependency changes.
-- Keep runtime dependencies minimal. Put test, lint, and development tools in the appropriate development dependency group.
+- Keep runtime dependencies minimal. Put project development tools in the appropriate dependency group; CI-only tools may be provided by pinned GitHub Actions.
 - Document supported Python and PyTorch versions. Do not claim compatibility with untested environments.
 
 ## Reproducibility contract
@@ -336,11 +358,11 @@ The project progresses through the following milestones. Check an item only when
 
 ### Milestone 0 — Repository foundation
 
-- [ ] Add project metadata, supported Python version, and dependency management.
-- [ ] Add formatting, linting, and test configuration.
-- [ ] Establish source, test, config, docs, data, and artifact conventions.
-- [ ] Add a minimal CI workflow.
-- [ ] Document environment setup and verification commands.
+- [x] Add project metadata, supported Python version, and dependency management.
+- [x] Add formatting, linting, and test configuration.
+- [x] Establish source, test, config, docs, data, and artifact conventions.
+- [x] Add a minimal CI workflow.
+- [x] Document environment setup and verification commands.
 
 **Exit criteria:** A fresh clone can install the development environment and run the automated checks.
 
@@ -550,6 +572,6 @@ These references provide the conceptual foundation. They are not dependencies an
 
 ## Current status
 
-At the time this README was added, the repository is an empty project scaffold with this project charter as its first tracked file. No model implementation, training results, checkpoints, or benchmark claims are being made yet.
+The repository has completed **Milestone 0 — Repository foundation**. It now includes project metadata, a `uv` lockfile, an installable `src/` package, a standard-library smoke test, Ruff lint/format configuration, and a GitHub Actions quality workflow for Python 3.11–3.13.
 
-The next recommended task is **Milestone 0: repository foundation**.
+The GPT model, data pipeline, training loop, generation, evaluation, checkpoints, and benchmark results are not implemented yet. The next recommended task is **Milestone 1: data and tokenizer baseline**.

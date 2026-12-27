@@ -1,0 +1,46 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments and local secrets
+.venv/
+.env
+.env.*
+!.env.example
+
+# Local datasets and generated artifacts (keep documentation and placeholders)
+data/*
+!data/README.md
+!data/.gitkeep
+checkpoints/*
+!checkpoints/README.md
+!checkpoints/.gitkeep
+experiments/results/*
+!experiments/results/.gitkeep
+
+# Model weights and checkpoint formats
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
