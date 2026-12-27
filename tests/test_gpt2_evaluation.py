@@ -149,7 +149,7 @@ class GPT2CrossEntropyTests(unittest.TestCase):
         )
         starts = [0, 3]
         inputs = torch.tensor(
-            [token_ids[start : start + 4].astype(np.int64) for start in starts]
+            [token_ids[start : start + 4].astype(np.int64) for start in starts],
         )
         _, expected_loss = model(inputs, inputs)
         expected = float(expected_loss.item())
