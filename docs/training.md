@@ -27,11 +27,11 @@ The trainer uses TOML, parsed by Python's standard-library tomllib. The example 
 | data | Processed dataset directory. |
 | run | Output directory for resolved configuration, metrics, and checkpoints. |
 
-TrainingConfig validates numeric ranges and rejects unknown keys. The CLI supports a small number of explicit overrides:
+TrainingConfig validates numeric ranges and rejects unknown keys. The CLI supports explicit overrides for device, maximum steps, warmup steps, and output directory:
 
 ~~~powershell
 uv run python scripts/train.py --config configs/tiny.toml --device cpu
-uv run python scripts/train.py --config configs/tiny.toml --max-steps 100
+uv run python scripts/train.py --config configs/tiny.toml --max-steps 10 --warmup-steps 0
 uv run python scripts/train.py --config configs/tiny.toml --run-dir runs/cpu-smoke
 ~~~
 

@@ -33,10 +33,7 @@ def load_checkpoint(path: str | Path, *, map_location: torch.device | str) -> di
     if not isinstance(payload, dict):
         raise ValueError("Checkpoint must contain a dictionary.")
     if payload.get("schema_version") != CHECKPOINT_SCHEMA_VERSION:
-        raise ValueError(
-            "Unsupported checkpoint schema version: "
-            f"{payload.get('schema_version')!r}."
-        )
+        raise ValueError(f"Unsupported checkpoint schema version: {payload.get('schema_version')!r}.")
     required = {
         "model_state",
         "optimizer_state",

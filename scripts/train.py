@@ -42,6 +42,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"))
     parser.add_argument("--max-steps", type=int, help="Override max_steps in the config.")
+    parser.add_argument(
+        "--warmup-steps", type=int, help="Override warmup_steps in the config."
+    )
     parser.add_argument("--run-dir", type=Path, help="Override the configured output directory.")
     return parser
 
@@ -81,6 +84,8 @@ def main() -> int:
             training_values["device"] = args.device
         if args.max_steps is not None:
             training_values["max_steps"] = args.max_steps
+        if args.warmup_steps is not None:
+            training_values["warmup_steps"] = args.warmup_steps
         training_config = TrainingConfig.from_dict(training_values)
 
         data_dir = _resolve_from_root(Path(payload["data"]["processed_dir"]))
@@ -101,9 +106,7 @@ def main() -> int:
         for artifact_path in (train_path, validation_path, tokenizer_path):
             record = artifact_records.get(artifact_path.name)
             if not isinstance(record, dict) or "sha256" not in record:
-                raise ValueError(
-                    f"Dataset manifest has no checksum for {artifact_path.name}."
-                )
+                raise ValueError(f"Dataset manifest has no checksum for {artifact_path.name}.")
             actual_sha256 = sha256_file(artifact_path)
             if actual_sha256 != record["sha256"]:
                 raise ValueError(

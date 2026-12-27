@@ -69,9 +69,7 @@ class Trainer:
                 f"got {len(validation_token_ids)}."
             )
         if self.config.sequence_length > model_config.context_length:
-            raise ValueError(
-                "sequence_length cannot exceed the model context_length."
-            )
+            raise ValueError("sequence_length cannot exceed the model context_length.")
         if model.config != model_config:
             raise ValueError("The supplied model and model_config do not match.")
         if model_config.vocab_size <= 1:

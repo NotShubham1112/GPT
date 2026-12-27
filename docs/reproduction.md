@@ -40,7 +40,7 @@ uv run python scripts/train.py --config configs/tiny.toml --resume
 To run a short CPU smoke experiment without changing the tracked config:
 
 ~~~powershell
-uv run python scripts/train.py --config configs/tiny.toml --device cpu --max-steps 10 --run-dir runs/cpu-smoke
+uv run python scripts/train.py --config configs/tiny.toml --device cpu --max-steps 10 --warmup-steps 0 --run-dir runs/cpu-smoke
 ~~~
 
 The exact model, training, data and output configuration is described in [training.md](training.md).
