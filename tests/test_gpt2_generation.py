@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import dataclasses
 import tempfile
+import torch
 import unittest
 from collections.abc import Sequence
 from pathlib import Path
