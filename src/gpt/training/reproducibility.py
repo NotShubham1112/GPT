@@ -22,7 +22,7 @@ def seed_everything(seed: int, *, deterministic: bool = True) -> None:
 
     torch.backends.cudnn.deterministic = deterministic
     torch.backends.cudnn.benchmark = False
-    torch.use_deterministic_algorithms(deterministic, warn_only=True)
+    torch.use_deterministic_algorithms(deterministic, warn_only=False)
 
 
 def collect_environment(device: torch.device) -> dict[str, Any]:

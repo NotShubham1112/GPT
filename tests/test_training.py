@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import torch
 
@@ -68,6 +69,14 @@ def make_trainer(
 
 
 class TrainingConfigTests(unittest.TestCase):
+    def test_deterministic_seed_uses_strict_algorithm_mode(self) -> None:
+        with patch(
+            "gpt.training.reproducibility.torch.use_deterministic_algorithms"
+        ) as set_deterministic:
+            seed_everything(17, deterministic=True)
+
+        set_deterministic.assert_called_once_with(True, warn_only=False)
+
     def test_defaults_are_valid_and_serializable(self) -> None:
         config = TrainingConfig()
         self.assertEqual(config.to_dict()["batch_size"], 16)
