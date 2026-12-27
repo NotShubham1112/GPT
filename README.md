@@ -2,7 +2,7 @@
 
 A reproducible, well-documented implementation of a GPT-style, decoder-only language model using PyTorch.
 
-> **Project status:** Foundation milestone complete. The package scaffold, locked environment, smoke test, and CI quality checks are in place. The GPT model, dataset pipeline, training, generation, and evaluation are planned work and are not implemented yet.
+> **Project status:** Foundation implementation is in place; clean-install and CI verification are pending. The package scaffold, locked environment, smoke test, and CI quality workflow are committed. The GPT model, dataset pipeline, training, generation, and evaluation are planned work and are not implemented yet.
 
 The goal is to understand and implement the complete language-modeling workflow—not just produce text from a Transformer: data preparation, tokenization, model architecture, training, checkpointing, generation, evaluation, and reproducible experiments.
 
@@ -364,7 +364,7 @@ The project progresses through the following milestones. Check an item only when
 - [x] Add a minimal CI workflow.
 - [x] Document environment setup and verification commands.
 
-**Exit criteria:** A fresh clone can install the development environment and run the automated checks.
+**Exit criteria:** A fresh clone can install the development environment and run the automated checks successfully on every supported Python version. Do not mark this milestone verified until the GitHub Actions workflow passes.
 
 ### Milestone 1 — Data and tokenizer baseline
 
@@ -572,6 +572,6 @@ These references provide the conceptual foundation. They are not dependencies an
 
 ## Current status
 
-The repository has completed **Milestone 0 — Repository foundation**. It now includes project metadata, a `uv` lockfile, an installable `src/` package, a standard-library smoke test, Ruff lint/format configuration, and a GitHub Actions quality workflow for Python 3.11–3.13.
+The **Milestone 0 implementation** is committed. The local validation completed so far includes an offline lockfile consistency check, Python syntax compilation, and the package smoke test using the source tree. GitHub Actions has accepted the CI workflow and its clean-install / Python 3.11–3.13 checks are pending. Milestone 0 should only be marked verified after that workflow passes.
 
-The GPT model, data pipeline, training loop, generation, evaluation, checkpoints, and benchmark results are not implemented yet. The next recommended task is **Milestone 1: data and tokenizer baseline**.
+The GPT model, data pipeline, training loop, generation, evaluation, checkpoints, and benchmark results are not implemented yet. Once CI passes, the next task is **Milestone 1: data and tokenizer baseline**.
