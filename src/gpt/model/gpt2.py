@@ -14,9 +14,8 @@ from gpt.config import GPT2Config
 def gelu_new(hidden_states: Tensor) -> Tensor:
     """Apply GPT-2's tanh-approximated GELU activation (gelu_new)."""
     coefficient = math.sqrt(2.0 / math.pi)
-    return 0.5 * hidden_states * (
-        1.0 + torch.tanh(coefficient * (hidden_states + 0.044715 * hidden_states.pow(3)))
-    )
+    transformed = hidden_states + 0.044715 * hidden_states.pow(3)
+    return 0.5 * hidden_states * (1.0 + torch.tanh(coefficient * transformed))
 
 
 class GPT2Attention(nn.Module):
