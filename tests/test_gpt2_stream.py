@@ -47,13 +47,19 @@ class GPT2StreamLoaderTests(unittest.TestCase):
 
     def test_loads_verified_streams_and_returns_fingerprints(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            self._write_dataset(root)
-            train, validation, tokenizer_hash, manifest_hash = load_gpt2_token_streams(root)
-            self.assertEqual(train.tolist(), [1, 2, 3])
-            self.assertEqual(validation.tolist(), [4, 5])
-            self.assertEqual(len(tokenizer_hash), 64)
-            self.assertEqual(len(manifest_hash), 64)
+            train = validation = None
+            try:
+                root = Path(directory)
+                self._write_dataset(root)
+                train, validation, tokenizer_hash, manifest_hash = load_gpt2_token_streams(root)
+                self.assertEqual(train.tolist(), [1, 2, 3])
+                self.assertEqual(validation.tolist(), [4, 5])
+                self.assertEqual(len(tokenizer_hash), 64)
+                self.assertEqual(len(manifest_hash), 64)
+            finally:
+                for stream in (train, validation):
+                    if stream is not None:
+                        stream._mmap.close()
 
     def test_rejects_artifact_checksum_mismatch(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
