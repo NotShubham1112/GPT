@@ -74,7 +74,11 @@ def prepare_gpt2_dataset(
         raise ValueError("Tokenizer vocabulary does not fit in uint16 storage.")
 
     source_records = [
-        {"path": str(path), "sha256": _sha256(path), "bytes": path.stat().st_size}
+        {
+            "path": str(path),
+            "sha256": _sha256(path),
+            "bytes": path.stat().st_size,
+        }
         for path in paths
     ]
 
