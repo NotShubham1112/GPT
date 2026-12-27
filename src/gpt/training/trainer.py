@@ -15,9 +15,8 @@ from typing import Any
 import torch
 from torch import Tensor, nn
 
-from gpt.config import GPTConfig
+from gpt.config import GPT2Config, GPTConfig
 from gpt.data.batching import create_next_token_batch
-from gpt.model import GPT
 from gpt.training.checkpoint import (
     CHECKPOINT_SCHEMA_VERSION,
     load_checkpoint,
@@ -36,8 +35,8 @@ class Trainer:
 
     def __init__(
         self,
-        model: GPT,
-        model_config: GPTConfig,
+        model: nn.Module,
+        model_config: GPTConfig | GPT2Config,
         training_config: TrainingConfig,
         train_token_ids: Sequence[int],
         validation_token_ids: Sequence[int],
