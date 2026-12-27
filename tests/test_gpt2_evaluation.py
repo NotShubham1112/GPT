@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import dataclasses
+from collections.abc import Sequence
 import hashlib
 import json
 import math
@@ -35,7 +36,7 @@ class FakeTokenizer:
         del allow_eot
         return [ord(character) % 127 for character in text]
 
-    def decode(self, token_ids: list[int]) -> str:
+    def decode(self, token_ids: Sequence[int]) -> str:
         return " ".join(str(token_id) for token_id in token_ids)
 
     def to_dict(self) -> dict[str, Any]:
@@ -199,9 +200,7 @@ class GPT2PromptGenerationTests(unittest.TestCase):
 
 
 class GPT2CheckpointEvaluationTests(unittest.TestCase):
-    def _prepare(
-        self, root: Path
-    ) -> tuple[Path, FakeTokenizer, GPT2LMHeadModel, Path]:
+    def _prepare(self, root: Path) -> tuple[Path, FakeTokenizer, GPT2LMHeadModel, Path]:
         tokenizer = FakeTokenizer()
         source = root / "corpus.txt"
         source.write_text("GPT-2 held-out evaluation fixture. " * 20, encoding="utf-8")
