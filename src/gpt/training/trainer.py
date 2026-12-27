@@ -80,9 +80,7 @@ class Trainer:
             self.config.precision, self.device
         )
         self.autocast_enabled = self.autocast_dtype is not None
-        self.scaler_enabled = (
-            self.device.type == "cuda" and self.autocast_dtype == torch.float16
-        )
+        self.scaler_enabled = self.device.type == "cuda" and self.autocast_dtype == torch.float16
 
         self.model = model.to(self.device)
         self.optimizer = torch.optim.AdamW(
@@ -136,9 +134,7 @@ class Trainer:
                 )
             self._write_json(config_path, resolved)
         elif not config_path.is_file():
-            raise FileNotFoundError(
-                f"Cannot resume because {config_path} is missing."
-            )
+            raise FileNotFoundError(f"Cannot resume because {config_path} is missing.")
 
         if resume_from is not None:
             self.load_state(resume_from)
@@ -168,9 +164,7 @@ class Trainer:
         return torch.device(requested)
 
     @staticmethod
-    def _resolve_precision(
-        requested: str, device: torch.device
-    ) -> tuple[str, torch.dtype | None]:
+    def _resolve_precision(requested: str, device: torch.device) -> tuple[str, torch.dtype | None]:
         if requested == "auto":
             if device.type != "cuda":
                 return "fp32", None
@@ -206,9 +200,7 @@ class Trainer:
             return max((step + 1) / self.config.warmup_steps, 1e-8)
 
         decay_steps = max(1, self.config.max_steps - self.config.warmup_steps)
-        progress = min(
-            max((step - self.config.warmup_steps) / decay_steps, 0.0), 1.0
-        )
+        progress = min(max((step - self.config.warmup_steps) / decay_steps, 0.0), 1.0)
         cosine = 0.5 * (1.0 + math.cos(math.pi * progress))
         return self.config.min_lr_ratio + (1.0 - self.config.min_lr_ratio) * cosine
 
@@ -222,9 +214,7 @@ class Trainer:
         )
         temporary.replace(path)
 
-    def _get_batch(
-        self, token_ids: Sequence[int], rng: random.Random
-    ) -> tuple[Tensor, Tensor]:
+    def _get_batch(self, token_ids: Sequence[int], rng: random.Random) -> tuple[Tensor, Tensor]:
         inputs, targets = create_next_token_batch(
             token_ids,
             batch_size=self.config.batch_size,
@@ -243,9 +233,7 @@ class Trainer:
         self.model.eval()
         losses: list[float] = []
         for _ in range(self.config.eval_batches):
-            inputs, targets = self._get_batch(
-                self.validation_token_ids, self.validation_batch_rng
-            )
+            inputs, targets = self._get_batch(self.validation_token_ids, self.validation_batch_rng)
             with self._autocast():
                 result = self.model(inputs, targets)
             if not isinstance(result, tuple):
@@ -269,8 +257,7 @@ class Trainer:
             "training_config": self.config.to_dict(),
             "global_step": self.global_step,
             "best_validation_loss": self.best_validation_loss,
-            "elapsed_seconds": self.elapsed_before_resume
-            + (time.monotonic() - self._started_at),
+            "elapsed_seconds": self.elapsed_before_resume + (time.monotonic() - self._started_at),
             "tokenizer_sha256": self.tokenizer_sha256,
             "dataset_manifest_sha256": self.dataset_manifest_sha256,
             "rng_state": capture_rng_state(),
@@ -341,9 +328,7 @@ class Trainer:
             "train_loss": train_loss,
             "validation_loss": validation_loss,
             "learning_rate": (
-                self.optimizer.param_groups[0]["lr"]
-                if learning_rate is None
-                else learning_rate
+                self.optimizer.param_groups[0]["lr"] if learning_rate is None else learning_rate
             ),
             "gradient_norm": grad_norm,
             "elapsed_seconds": self.elapsed_before_resume + (now - self._started_at),
@@ -377,15 +362,11 @@ class Trainer:
             accumulated_loss = 0.0
 
             for _ in range(self.config.gradient_accumulation_steps):
-                inputs, targets = self._get_batch(
-                    self.train_token_ids, self.train_batch_rng
-                )
+                inputs, targets = self._get_batch(self.train_token_ids, self.train_batch_rng)
                 with self._autocast():
                     result = self.model(inputs, targets)
                     if not isinstance(result, tuple):
-                        raise RuntimeError(
-                            "GPT did not return a loss when targets were supplied."
-                        )
+                        raise RuntimeError("GPT did not return a loss when targets were supplied.")
                     _, loss = result
                     scaled_loss = loss / self.config.gradient_accumulation_steps
                 if not torch.isfinite(loss.detach()):
@@ -434,8 +415,7 @@ class Trainer:
                 if improved:
                     self.best_validation_loss = validation_loss
                 record = self._write_metrics(
-                    train_loss=accumulated_loss
-                    / self.config.gradient_accumulation_steps,
+                    train_loss=accumulated_loss / self.config.gradient_accumulation_steps,
                     validation_loss=validation_loss,
                     grad_norm=grad_norm,
                     learning_rate=step_learning_rate,
@@ -453,6 +433,5 @@ class Trainer:
             "last_checkpoint": str(self.checkpoint_dir / "last.pt"),
             "best_checkpoint": str(self.checkpoint_dir / "best.pt"),
             "metrics_file": str(self.metrics_path),
-            "elapsed_seconds": self.elapsed_before_resume
-            + (time.monotonic() - self._started_at),
+            "elapsed_seconds": self.elapsed_before_resume + (time.monotonic() - self._started_at),
         }
