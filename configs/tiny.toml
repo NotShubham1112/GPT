@@ -1,0 +1,36 @@
+# Tiny Shakespeare starter run.
+# These defaults are intentionally small for a 6 GB laptop GPU.
+# Run from the repository root with: uv run python scripts/train.py
+
+[model]
+context_length = 128
+embedding_dim = 128
+num_heads = 4
+num_layers = 4
+dropout = 0.1
+
+[training]
+batch_size = 16
+sequence_length = 128
+max_steps = 2000
+eval_interval = 100
+eval_batches = 10
+checkpoint_interval = 250
+learning_rate = 0.0003
+min_lr_ratio = 0.1
+warmup_steps = 100
+weight_decay = 0.1
+beta1 = 0.9
+beta2 = 0.95
+grad_clip = 1.0
+gradient_accumulation_steps = 1
+seed = 1337
+device = "auto"
+precision = "auto"
+deterministic = true
+
+[data]
+processed_dir = "data/processed"
+
+[run]
+output_dir = "runs/tiny-shakespeare"
