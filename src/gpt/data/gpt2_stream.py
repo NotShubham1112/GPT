@@ -78,7 +78,7 @@ def load_gpt2_token_streams(
             raise ValueError(f"Dataset artifact token count mismatch: {filename}.")
         stream = np.memmap(path, dtype="<u2", mode="r", shape=(token_count,))
         if int(stream.min()) < 0 or int(stream.max()) >= vocab_size:
-            raise ValueError(f"Dataset contains token IDs outside the model vocabulary: {filename}.")
+            raise ValueError(f"Out-of-vocabulary token ID in {filename}.")
         streams.append(stream)
 
     tokenizer_payload = json.dumps(
