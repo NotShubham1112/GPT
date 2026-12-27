@@ -51,3 +51,30 @@ jobs:
         with:
           version: "0.17.7"
           args: format --check .
+
+  gpt2-tokenizer-integration:
+    name: GPT-2 tokenizer reference integration (Python 3.13)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: latest-known
+          require-checksums: true
+          python-version: "3.13"
+          enable-cache: true
+
+      - name: Install project from locked dependencies
+        run: uv sync --locked
+
+      - name: Install optional GPT-2 tokenizer dependency
+        run: uv pip install --python .venv/bin/python -r requirements-gpt2.txt
+
+      - name: Run canonical GPT-2 encoding fixtures
+        env:
+          RUN_GPT2_TOKENIZER_INTEGRATION: "1"
+        run: uv run python -m unittest discover -s tests -p "test_gpt2_tokenizer.py" -v
