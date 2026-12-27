@@ -2,7 +2,7 @@
 
 A reproducible, well-documented implementation of a GPT-style, decoder-only language model using PyTorch.
 
-> **Project status:** Milestones 0–3 are implemented and verified. Autoregressive generation with temperature/top-k sampling and a checkpoint-based CLI is implemented on the generation feature branch; evaluation tooling remains in progress.
+> **Project status:** Milestones 0–4 are implemented and verified locally. The repository includes the data/tokenizer pipeline, the decoder-only GPT model, resumable training and checkpoints, autoregressive generation, held-out evaluation with fixed-prompt comparison, and tests. Subword tokenization and controlled experiments remain planned work.
 
 The goal is to understand and implement the complete language-modeling workflow—not just produce text from a Transformer: data preparation, tokenization, model architecture, training, checkpointing, generation, evaluation, and reproducible experiments.
 
@@ -51,6 +51,9 @@ uv run python scripts/train.py --config configs/tiny.toml
 
 # Generate from a trained checkpoint (after training completes).
 uv run python scripts/generate.py --checkpoint runs/tiny-shakespeare/checkpoints/best.pt --tokenizer data/processed/tokenizer.json --prompt "ROMEO: " --max-new-tokens 200 --temperature 0.8 --top-k 20 --seed 1337
+
+# Evaluate held-out loss/perplexity and fixed prompts.
+uv run python scripts/evaluate.py --checkpoint runs/tiny-shakespeare/checkpoints/best.pt --output runs/tiny-shakespeare/evaluation.json
 
 # Run the same lint and formatting checks used in CI.
 uvx --from ruff==0.17.7 ruff check .
@@ -169,55 +172,64 @@ A tokenizer is part of the model interface: its identity and configuration must 
 
 ## Repository layout
 
-The following is the **target structure**. Directories and files should be introduced as their corresponding milestones are implemented; do not create empty modules merely to make the tree look complete.
+The following is the implemented repository structure. Local datasets, run outputs, and checkpoints are ignored by Git.
 
 ```text
 GPT/
 ├── README.md
-├── LICENSE
 ├── pyproject.toml
 ├── uv.lock
 ├── .python-version
 ├── .gitignore
 │
 ├── configs/
-│   ├── tiny.yaml
-│   ├── small.yaml
-│   └── experiments/
+│   ├── README.md
+│   ├── tiny.toml
+│   └── evaluation.toml
 │
 ├── data/
-│   ├── README.md
-│   └── .gitkeep
+│   └── README.md
 │
 ├── docs/
 │   ├── architecture.md
 │   ├── tokenizer.md
 │   ├── dataset.md
 │   ├── training.md
+│   ├── generation.md
 │   ├── evaluation.md
 │   ├── reproduction.md
-│   ├── images/
-│   │   ├── data_pipeline.svg
-│   │   ├── tokenizer_batching.svg
-│   │   └── transformer_block.svg
-│   ├── decisions/
-│   └── experiments/
+│   └── images/
+│       ├── data_pipeline.svg
+│       ├── tokenizer_batching.svg
+│       └── transformer_block.svg
 │
 ├── src/
 │   └── gpt/
 │       ├── __init__.py
 │       ├── config.py
+│       ├── generation.py
+│       ├── evaluation.py
 │       ├── tokenizer/
+│       │   ├── __init__.py
+│       │   └── character.py
 │       ├── data/
+│       │   ├── __init__.py
+│       │   ├── batching.py
+│       │   ├── prepare.py
+│       │   └── split.py
 │       ├── model/
+│       │   ├── __init__.py
 │       │   ├── embeddings.py
 │       │   ├── attention.py
 │       │   ├── mlp.py
 │       │   ├── transformer_block.py
 │       │   └── gpt.py
-│       ├── training/
-│       ├── generation/
-│       └── evaluation/
+│       └── training/
+│           ├── __init__.py
+│           ├── checkpoint.py
+│           ├── config.py
+│           ├── reproducibility.py
+│           └── trainer.py
 │
 ├── scripts/
 │   ├── prepare_data.py
@@ -230,21 +242,16 @@ GPT/
 │   ├── test_data.py
 │   ├── test_attention.py
 │   ├── test_model.py
-│   ├── test_package.py
-│   └── test_training.py
+│   ├── test_training.py
+│   ├── test_generation.py
+│   ├── test_evaluation.py
+│   └── test_package.py
 │
-├── notebooks/
-│   └── exploration/
-│
-├── experiments/
-│   ├── README.md
-│   └── results/
-│
-└── checkpoints/
+└── runs/
     └── .gitkeep
 ```
 
-The final layout may evolve. Prefer a small number of cohesive modules over premature abstraction.
+Planned locations such as subword-tokenizer modules, experiment records, and notebooks should be added when those milestones are implemented. Prefer a small number of cohesive modules over premature abstraction.
 
 ## Development principles
 
@@ -437,7 +444,7 @@ The project progresses through the following milestones. Check an item only when
 - [x] Implement autoregressive generation with context-window cropping.
 - [x] Implement temperature and top-k sampling with deterministic seeded sampling.
 - [x] Add checkpoint-based generation CLI with tokenizer fingerprint validation.
-- [ ] Add evaluation CLI and documented metrics.
+- [x] Add evaluation CLI and documented metrics.
 - [x] Support saving sample outputs with prompts and decoding settings.
 
 **Exit criteria:** Another developer can load a documented checkpoint, generate text, and reproduce the reported evaluation procedure.
@@ -611,7 +618,7 @@ These references provide the conceptual foundation. They are not dependencies an
 - **Milestone 1 — Data and tokenizer:** Implemented and verified locally. Tiny Shakespeare was checksum-verified and processed into train/validation splits, a character tokenizer, and a provenance manifest.
 - **Milestone 2 — GPT model:** Implemented and verified locally, including causal masking, forward/backward behavior, and architecture documentation.
 - **Milestone 3 — Training and checkpoints:** Implemented and verified locally. The user completed a 10-step CPU smoke run with checkpoint and metrics artifacts; CI passed on Python 3.11, 3.12, and 3.13 at commit cd3de6f.
-- **Generation feature branch:** Autoregressive generation, temperature/top-k sampling, checkpoint loading with tokenizer checksum validation, and JSON sample metadata are implemented. This branch is awaiting automated CI and a local end-to-end generation run.
-- **Milestone 4 — Evaluation:** Not complete; evaluation CLI and documented held-out metrics remain planned.
+- **Milestone 4 — Generation and evaluation:** Implemented and verified locally. Autoregressive generation with temperature/top-k sampling and tokenizer fingerprint validation was merged through PR #1. The evaluation CLI measures held-out cross-entropy/perplexity over deterministic validation windows, generates from a fixed prompt set with recorded seeds, verifies checkpoint/dataset fingerprints, and compares multiple checkpoints in one JSON report. A local CPU smoke evaluation verified the workflow on the 10-step checkpoint; it is a mechanics check, not a quality benchmark. See [docs/evaluation.md](docs/evaluation.md).
+- **Milestone 5 — Subword tokenization and experiments:** Planned.
 
-See [docs/architecture.md](docs/architecture.md), [docs/training.md](docs/training.md), and [docs/generation.md](docs/generation.md) for implementation details and limitations.
+See [docs/architecture.md](docs/architecture.md), [docs/training.md](docs/training.md), [docs/generation.md](docs/generation.md), and [docs/evaluation.md](docs/evaluation.md) for implementation details and limitations.

@@ -1,0 +1,16 @@
+# Fixed-prompt evaluation protocol for the starter experiment.
+# These settings are intended for inspectable comparisons, not a benchmark claim.
+
+prompts = [
+  "ROMEO: ",
+  "JULIET: ",
+  "To be, or not to be: ",
+]
+
+[protocol]
+batch_size = 16
+sequence_length = 128
+max_new_tokens = 100
+temperature = 0.8
+top_k = 20
+seed = 1337

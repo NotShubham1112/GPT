@@ -58,6 +58,25 @@ Add --output runs/tiny-shakespeare/samples/romeo.json to save generated text and
 decoding metadata. See generation.md for sampling, checkpoint compatibility, and
 security notes.
 
+## Evaluate a checkpoint
+
+Measure held-out cross-entropy/perplexity on the processed validation split and generate
+from the fixed prompts in configs/evaluation.toml:
+
+~~~powershell
+uv run python scripts/evaluate.py --checkpoint runs/tiny-shakespeare/checkpoints/best.pt --output runs/tiny-shakespeare/evaluation.json
+~~~
+
+Repeat --checkpoint to compare checkpoints under the same protocol:
+
+~~~powershell
+uv run python scripts/evaluate.py --checkpoint runs/cpu-smoke/checkpoints/best.pt --checkpoint runs/tiny-shakespeare/checkpoints/best.pt --output runs/evaluation/comparison.json
+~~~
+
+The CLI verifies dataset, tokenizer, and checkpoint fingerprints before measuring full
+non-overlapping validation windows. Use --max-eval-batches to run a smaller deterministic
+smoke check. See evaluation.md for the protocol, report fields, and limitations.
+
 ## Verify the generated files
 
 Inspect:
@@ -69,6 +88,8 @@ Inspect:
 - runs/tiny-shakespeare/metrics.jsonl for step-wise training and validation measurements.
 - runs/tiny-shakespeare/checkpoints/last.pt and best.pt for resumable and best-validation
   model states.
+- runs/tiny-shakespeare/evaluation.json for held-out loss/perplexity, fixed-prompt
+  samples, protocol settings, and checkpoint/dataset fingerprints.
 
 The preparation process is deterministic for identical source bytes and command-line
 arguments. Training additionally records random seeds and RNG state, but bit-for-bit

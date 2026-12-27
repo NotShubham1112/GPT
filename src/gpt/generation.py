@@ -6,6 +6,7 @@ import hashlib
 import math
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 import torch
 from torch import Tensor
@@ -121,13 +122,13 @@ def sha256_file(path: str | Path) -> str:
     return digest.hexdigest()
 
 
-def load_checkpoint_model(
+def load_checkpoint_model_with_metadata(
     checkpoint_path: str | Path,
     tokenizer_path: str | Path,
     *,
     device: torch.device | str,
-) -> tuple[GPT, CharacterTokenizer, str, str]:
-    """Load a GPT and tokenizer, rejecting tokenizer/checkpoint mismatches.
+) -> tuple[GPT, CharacterTokenizer, str, str, dict[str, Any]]:
+    """Load a GPT and tokenizer and return the validated checkpoint payload too.
 
     Training checkpoints use pickle-backed PyTorch serialization. Only load
     checkpoints from sources you trust.
@@ -149,4 +150,23 @@ def load_checkpoint_model(
     model = GPT(config).to(device)
     model.load_state_dict(checkpoint["model_state"], strict=True)
     model.eval()
-    return model, tokenizer, tokenizer_digest, sha256_file(checkpoint_path)
+    return (
+        model,
+        tokenizer,
+        tokenizer_digest,
+        sha256_file(checkpoint_path),
+        checkpoint,
+    )
+
+
+def load_checkpoint_model(
+    checkpoint_path: str | Path,
+    tokenizer_path: str | Path,
+    *,
+    device: torch.device | str,
+) -> tuple[GPT, CharacterTokenizer, str, str]:
+    """Load a GPT and tokenizer, rejecting tokenizer/checkpoint mismatches."""
+    model, tokenizer, tokenizer_digest, checkpoint_digest, _ = load_checkpoint_model_with_metadata(
+        checkpoint_path, tokenizer_path, device=device
+    )
+    return model, tokenizer, tokenizer_digest, checkpoint_digest
