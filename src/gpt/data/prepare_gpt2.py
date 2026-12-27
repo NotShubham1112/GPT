@@ -16,6 +16,7 @@ from gpt.tokenizer.gpt2 import GPT2Tokenizer
 
 class _Tokenizer(Protocol):
     vocab_size: int
+    eot_token_id: int
 
     def encode(self, text: str, *, allow_eot: bool = False) -> list[int]: ...
 
@@ -73,7 +74,7 @@ def prepare_gpt2_dataset(
         raise ValueError("Tokenizer vocabulary does not fit in uint16 storage.")
 
     source_records = [
-        {"path": path.name, "sha256": _sha256(path), "bytes": path.stat().st_size}
+        {"path": str(path), "sha256": _sha256(path), "bytes": path.stat().st_size}
         for path in paths
     ]
 
@@ -96,17 +97,30 @@ def prepare_gpt2_dataset(
     validation_path = destination / "validation.bin"
     temporary_path = destination / ".all_tokens.tmp"
 
+    train_temporary = train_path.with_suffix(".bin.tmp")
+    validation_temporary = validation_path.with_suffix(".bin.tmp")
     try:
+        written_tokens = 0
         with temporary_path.open("wb") as stream:
             for path in paths:
-                np.asarray(encode_document(path), dtype=np.uint16).tofile(stream)
+                encoded = encode_document(path)
+                np.asarray(encoded, dtype=np.uint16).tofile(stream)
+                written_tokens += len(encoded)
+        if written_tokens != token_count:
+            raise RuntimeError(
+                "Source files changed between tokenization passes; dataset was not finalized."
+            )
 
         tokens = np.memmap(temporary_path, dtype=np.uint16, mode="r", shape=(token_count,))
-        tokens[:split_index].tofile(train_path)
-        tokens[split_index:].tofile(validation_path)
+        tokens[:split_index].tofile(train_temporary)
+        tokens[split_index:].tofile(validation_temporary)
         del tokens
+        train_temporary.replace(train_path)
+        validation_temporary.replace(validation_path)
     finally:
         temporary_path.unlink(missing_ok=True)
+        train_temporary.unlink(missing_ok=True)
+        validation_temporary.unlink(missing_ok=True)
 
     manifest: dict[str, Any] = {
         "schema_version": 1,
