@@ -95,10 +95,7 @@ def main() -> int:
         elif args.resume_from is not None:
             resume_from = _resolve_from_root(args.resume_from)
 
-        seed_everything(
-            training_config.seed,
-            deterministic=training_config.deterministic,
-        )
+        seed_everything(training_config.seed, deterministic=training_config.deterministic)
         model = GPT2LMHeadModel(model_config)
         trainer = Trainer(
             model=model,
