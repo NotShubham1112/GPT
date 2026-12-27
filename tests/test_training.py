@@ -146,6 +146,11 @@ class TrainerTests(unittest.TestCase):
 
             self.assertEqual(summary["global_step"], 3)
             self.assertEqual(resumed.global_step, 3)
+            resolved = json.loads(
+                (output / "resolved_config.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(resolved["training"]["max_steps"], 3)
+            self.assertEqual(resolved["resume_history"][0]["starting_step"], 2)
 
     def test_resume_rejects_tokenizer_mismatch(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

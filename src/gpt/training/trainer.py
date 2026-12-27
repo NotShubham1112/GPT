@@ -112,6 +112,9 @@ class Trainer:
 
         resolved = {
             "model": asdict(self.model_config),
+            "model_parameter_count": sum(
+                parameter.numel() for parameter in self.model.parameters()
+            ),
             "training": self.config.to_dict(),
             "runtime": {
                 "device": str(self.device),
@@ -141,6 +144,19 @@ class Trainer:
 
         if resume_from is not None:
             self.load_state(resume_from)
+            prior_resolved = json.loads(config_path.read_text(encoding="utf-8"))
+            prior_resolved["training"] = self.config.to_dict()
+            prior_resolved["runtime"]["device"] = str(self.device)
+            prior_resolved["runtime"]["precision_resolved"] = self.precision
+            resume_history = prior_resolved.setdefault("resume_history", [])
+            resume_history.append(
+                {
+                    "checkpoint": Path(resume_from).name,
+                    "starting_step": self.global_step,
+                    "max_steps": self.config.max_steps,
+                }
+            )
+            self._write_json(config_path, prior_resolved)
 
     @staticmethod
     def _resolve_device(requested: str) -> torch.device:
