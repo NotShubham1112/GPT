@@ -49,9 +49,9 @@ class ShardedTokenStream:
 
         start, stop, step = index.indices(self._total)
         if step != 1:
-            return np.concatenate([np.asarray(self._shards[i], dtype="<u2") for i in range(len(self._shards))])[
-                start:stop:step
-            ]
+            return np.concatenate(
+                [np.asarray(self._shards[i], dtype="<u2") for i in range(len(self._shards))]
+            )[start:stop:step]
         if start >= stop:
             return np.empty(0, dtype="<u2")
         parts: list[np.ndarray] = []
@@ -83,7 +83,11 @@ def _verify_and_open_stream(
 ) -> np.memmap:
     if not path.is_file() or not isinstance(record, dict):
         raise FileNotFoundError(f"Dataset artifact is missing: {path}")
-    if isinstance(expected_tokens, bool) or not isinstance(expected_tokens, int) or expected_tokens <= 0:
+    if (
+        isinstance(expected_tokens, bool)
+        or not isinstance(expected_tokens, int)
+        or expected_tokens <= 0
+    ):
         raise ValueError(f"Manifest has an invalid token count for {label}.")
     expected_bytes = expected_tokens * np.dtype("<u2").itemsize
     if path.stat().st_size != expected_bytes or record.get("bytes") != expected_bytes:
