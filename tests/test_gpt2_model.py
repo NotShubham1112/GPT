@@ -73,9 +73,8 @@ class GELUNewTests(unittest.TestCase):
     def test_matches_gpt2_gelu_new_formula(self) -> None:
         values = torch.tensor([-3.0, -1.0, 0.0, 0.5, 2.0])
         coefficient = math.sqrt(2.0 / math.pi)
-        expected = 0.5 * values * (
-            1.0 + torch.tanh(coefficient * (values + 0.044715 * values.pow(3)))
-        )
+        transformed = values + 0.044715 * values.pow(3)
+        expected = 0.5 * values * (1.0 + torch.tanh(coefficient * transformed))
         torch.testing.assert_close(gelu_new(values), expected)
 
 
