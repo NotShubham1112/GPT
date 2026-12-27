@@ -1,0 +1,41 @@
+# Conservative starting point for a 6 GB laptop GPU or Colab T4.
+# Run a short smoke test before increasing context, batch size, or step count.
+
+[model]
+vocab_size = 50257
+context_length = 1024
+embedding_dim = 768
+num_heads = 12
+num_layers = 12
+expansion_factor = 4
+embedding_dropout = 0.1
+residual_dropout = 0.1
+attention_dropout = 0.1
+layer_norm_epsilon = 0.00001
+initializer_range = 0.02
+
+[training]
+batch_size = 1
+sequence_length = 256
+max_steps = 1000
+eval_interval = 100
+eval_batches = 10
+checkpoint_interval = 100
+learning_rate = 0.0003
+min_lr_ratio = 0.1
+warmup_steps = 50
+weight_decay = 0.1
+beta1 = 0.9
+beta2 = 0.95
+grad_clip = 1.0
+gradient_accumulation_steps = 16
+seed = 1337
+device = "auto"
+precision = "auto"
+deterministic = true
+
+[data]
+processed_dir = "data/gpt2"
+
+[run]
+output_dir = "runs/gpt2-124m"

@@ -1,8 +1,12 @@
 # Training configurations
 
-TOML configurations are parsed by Python's standard-library tomllib. Model vocabulary size is derived from the selected tokenizer artifact rather than duplicated in the configuration.
+TOML configurations are parsed by Python's standard-library tomllib. Generated data,
+logs, and checkpoints belong under ignored `data/` and `runs/` directories, not Git.
 
-- tiny.toml: laptop-friendly Tiny Shakespeare starter experiment.
-- evaluation.toml: fixed prompts and deterministic held-out evaluation protocol.
+- `tiny.toml`: laptop-friendly Tiny Shakespeare character-tokenizer baseline.
+- `evaluation.toml`: fixed prompts and deterministic held-out evaluation protocol.
+- `gpt2-124m-colab.toml`: conservative GPT-2 124M starting point (microbatch 1,
+  context 256, gradient accumulation 16); profile memory before increasing settings.
 
-Keep experiment parameters in version control. Store generated data, logs, and checkpoints under ignored run/data directories, not in Git.
+The GPT-2 configuration keeps its vocabulary size explicit so a mismatch with the
+prepared GPT-2 tokenizer metadata fails before model construction.
