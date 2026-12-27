@@ -155,9 +155,7 @@ class GPT2LMHeadModel(nn.Module):
     def _validate_input_ids(self, input_ids: Tensor) -> None:
         """Validate token ID type, rank, shape, context length, and vocabulary range."""
         if not torch.is_tensor(input_ids):
-            raise TypeError(
-                f"input_ids must be a torch.Tensor, got {type(input_ids).__name__}."
-            )
+            raise TypeError(f"input_ids must be a torch.Tensor, got {type(input_ids).__name__}.")
         if input_ids.dtype != torch.long:
             raise TypeError(f"input_ids must have dtype torch.long, got {input_ids.dtype}.")
         if input_ids.ndim != 2:
