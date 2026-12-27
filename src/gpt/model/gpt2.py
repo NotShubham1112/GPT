@@ -159,9 +159,7 @@ class GPT2LMHeadModel(nn.Module):
                 f"input_ids must be a torch.Tensor, got {type(input_ids).__name__}."
             )
         if input_ids.dtype != torch.long:
-            raise TypeError(
-                f"input_ids must have dtype torch.long, got {input_ids.dtype}."
-            )
+            raise TypeError(f"input_ids must have dtype torch.long, got {input_ids.dtype}.")
         if input_ids.ndim != 2:
             raise ValueError(
                 "input_ids must have shape (batch_size, sequence_length), "
