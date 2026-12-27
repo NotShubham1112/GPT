@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748B"/></marker><style>text{font-family:Arial,sans-serif;fill:#0F172A;font-size:14px}.title{font-size:28px;font-weight:bold}.h{font-size:17px;font-weight:bold}.n{font-size:12px;fill:#64748B}.i{fill:#FFF;stroke:#0F172A;stroke-width:1.2}.p{fill:#FFF;stroke:#94A3B8;stroke-dasharray:5 3}.g{fill:none;stroke:#CBD5E1;stroke-dasharray:5 3}.c{fill:none;stroke:#64748B;stroke-width:1.2;marker-end:url(#a)}.l{fill:none;stroke:#64748B}.d{stroke-dasharray:5 3}</style></defs>
+<rect width="1100" height="760" fill="#FFF"/>
+<text x="20" y="40" class="title" text-anchor="start">GPT from Scratch — End-to-End Architecture</text>
+<rect x="660" y="18" width="185" height="30" rx="4" class="i"/>
+<text x="752.5" y="38.0" class="" text-anchor="middle">Python project foundation</text>
+<rect x="868" y="26" width="22" height="14" rx="4" class="i"/>
+<text x="896" y="37" class="n" text-anchor="start">Implemented</text>
+<rect x="992" y="26" width="22" height="14" rx="4" class="p"/>
+<text x="1020" y="37" class="n" text-anchor="start">Planned</text>
+<text x="20" y="104" class="h" text-anchor="start">A. Data</text>
+<text x="20" y="188" class="h" text-anchor="start">B. Tokenization</text>
+<text x="20" y="256" class="h" text-anchor="start">C. Batch</text>
+<text x="20" y="277" class="h" text-anchor="start">Construction</text>
+<text x="20" y="398" class="h" text-anchor="start">D. GPT Model</text>
+<text x="20" y="419" class="h" text-anchor="start">Architecture</text>
+<text x="20" y="559" class="h" text-anchor="start">E. Training</text>
+<text x="20" y="580" class="h" text-anchor="start">and Outputs</text>
+<rect x="170" y="74" width="135" height="48" rx="4" class="i"/>
+<text x="237.5" y="95.0" class="" text-anchor="middle">Tiny Shakespeare</text>
+<text x="237.5" y="112.0" class="" text-anchor="middle">dataset</text>
+<rect x="325" y="74" width="135" height="48" rx="4" class="i"/>
+<text x="392.5" y="103.0" class="" text-anchor="middle">Raw text download</text>
+<rect x="480" y="74" width="135" height="48" rx="4" class="i"/>
+<text x="547.5" y="95.0" class="" text-anchor="middle">SHA-256 integrity</text>
+<text x="547.5" y="112.0" class="" text-anchor="middle">verification</text>
+<rect x="635" y="74" width="135" height="48" rx="4" class="i"/>
+<text x="702.5" y="95.0" class="" text-anchor="middle">Deterministic</text>
+<text x="702.5" y="112.0" class="" text-anchor="middle">preprocessing</text>
+<rect x="790" y="74" width="135" height="48" rx="4" class="i"/>
+<text x="857.5" y="95.0" class="" text-anchor="middle">Contiguous 90/10</text>
+<text x="857.5" y="112.0" class="" text-anchor="middle">train-val split</text>
+<rect x="945" y="74" width="135" height="48" rx="4" class="i"/>
+<text x="1012.5" y="95.0" class="" text-anchor="middle">Dataset manifest</text>
+<text x="1012.5" y="112.0" class="n" text-anchor="middle">SHA-256 artifacts</text>
+<path d="M305 98h20" class="c"/>
+<path d="M460 98h20" class="c"/>
+<path d="M615 98h20" class="c"/>
+<path d="M770 98h20" class="c"/>
+<path d="M925 98h20" class="c"/>
+<path d="M702 122V136H237V160" class="c"/>
+<text x="250" y="151" class="n" text-anchor="start">complete source corpus (includes validation characters)</text>
+<path d="M857 122V146H702V160" class="c"/>
+<text x="866" y="150" class="n" text-anchor="start">train + validation text</text>
+<rect x="170" y="160" width="135" height="46" rx="4" class="i"/>
+<text x="237.5" y="180.0" class="" text-anchor="middle">Character</text>
+<text x="237.5" y="197.0" class="" text-anchor="middle">vocabulary</text>
+<rect x="325" y="160" width="135" height="46" rx="4" class="i"/>
+<text x="392.5" y="188.0" class="" text-anchor="middle">CharacterTokenizer</text>
+<rect x="480" y="160" width="135" height="46" rx="4" class="i"/>
+<text x="547.5" y="180.0" class="" text-anchor="middle">tokenizer.json</text>
+<text x="547.5" y="197.0" class="n" text-anchor="middle">versioned</text>
+<rect x="635" y="160" width="135" height="46" rx="4" class="i"/>
+<text x="702.5" y="188.0" class="" text-anchor="middle">Text → Token IDs</text>
+<path d="M305 183h20" class="c"/>
+<path d="M460 183h20" class="c"/>
+<path d="M615 183h20" class="c"/>
+<path d="M702 206V222H237V236" class="c"/>
+<path d="M702 222H1012V236" class="c"/>
+<rect x="170" y="236" width="135" height="46" rx="4" class="i"/>
+<text x="237.5" y="256.0" class="" text-anchor="middle">Training token</text>
+<text x="237.5" y="273.0" class="" text-anchor="middle">stream</text>
+<rect x="325" y="236" width="135" height="46" rx="4" class="i"/>
+<text x="392.5" y="256.0" class="" text-anchor="middle">Random context-</text>
+<text x="392.5" y="273.0" class="" text-anchor="middle">window sampling</text>
+<rect x="480" y="236" width="135" height="46" rx="4" class="i"/>
+<text x="547.5" y="256.0" class="" text-anchor="middle">Input X</text>
+<text x="547.5" y="273.0" class="n" text-anchor="middle">tokens t … t+T−1</text>
+<rect x="635" y="236" width="135" height="46" rx="4" class="i"/>
+<text x="702.5" y="256.0" class="" text-anchor="middle">Target Y</text>
+<text x="702.5" y="273.0" class="n" text-anchor="middle">tokens t+1 … t+T</text>
+<rect x="945" y="236" width="135" height="46" rx="4" class="i"/>
+<text x="1012.5" y="256.0" class="" text-anchor="middle">Validation token</text>
+<text x="1012.5" y="273.0" class="" text-anchor="middle">stream</text>
+<path d="M305 259h20" class="c"/>
+<path d="M460 259h20" class="c"/>
+<path d="M615 259h20" class="c"/>
+<rect x="170" y="312" width="730" height="190" rx="4" class="g"/>
+<text x="885" y="328" class="n" text-anchor="end">Decoder-only Transformer (PyTorch)</text>
+<path d="M547 282V298H242V350" class="c"/>
+<rect x="185" y="350" width="115" height="42" rx="4" class="p"/>
+<text x="242.5" y="368.0" class="" text-anchor="middle">Token</text>
+<text x="242.5" y="385.0" class="" text-anchor="middle">embeddings</text>
+<rect x="185" y="406" width="115" height="42" rx="4" class="p"/>
+<text x="242.5" y="424.0" class="" text-anchor="middle">Positional</text>
+<text x="242.5" y="441.0" class="" text-anchor="middle">embeddings</text>
+<path d="M300 371H320V390" class="c"/>
+<path d="M300 427H320V406" class="c"/>
+<circle cx="320" cy="398" r="8" class="l"/>
+<text x="320" y="403" class="" text-anchor="middle">+</text>
+<rect x="335" y="336" width="550" height="100" rx="4" class="g"/>
+<text x="349" y="352" class="n" text-anchor="start">Transformer block × N (repeated, pre-LayerNorm)</text>
+<rect x="349" y="372" width="120" height="54" rx="4" class="p"/>
+<rect x="483" y="372" width="120" height="54" rx="4" class="p"/>
+<rect x="617" y="372" width="120" height="54" rx="4" class="p"/>
+<rect x="751" y="372" width="120" height="54" rx="4" class="p"/>
+<text x="409" y="403" class="" text-anchor="middle">LayerNorm</text><text x="543" y="387" class="" text-anchor="middle">Masked</text><text x="543" y="403" class="" text-anchor="middle">Multi-Head</text><text x="543" y="419" class="" text-anchor="middle">Self-Attention</text><text x="677" y="403" class="" text-anchor="middle">LayerNorm</text><text x="811" y="395" class="" text-anchor="middle">Feed-Forward</text><text x="811" y="412" class="" text-anchor="middle">Network (MLP)</text><path d="M328 398H349" class="c"/>
+<path d="M469 398H483" class="c"/>
+<path d="M603 398H617" class="c"/>
+<path d="M737 398H751" class="c"/>
+<path d="M342 398V364H610V392" class="c"/>
+<path d="M614 398V364H878V392" class="c"/>
+<path d="M878 404V444H802V452" class="c"/>
+<path d="M735 471H695" class="c"/>
+<path d="M560 471H520" class="c"/>
+<rect x="735" y="452" width="135" height="38" rx="4" class="p"/>
+<text x="802.5" y="476.0" class="" text-anchor="middle">Final LayerNorm</text>
+<rect x="560" y="452" width="135" height="38" rx="4" class="p"/>
+<text x="627.5" y="476.0" class="" text-anchor="middle">LM head</text>
+<rect x="385" y="452" width="135" height="38" rx="4" class="p"/>
+<text x="452.5" y="476.0" class="" text-anchor="middle">Vocabulary logits</text>
+<path d="M452 490V518H802V540" class="c d"/>
+<path d="M770 259H920V563H870" class="c d"/>
+<text x="928" y="420" class="n" text-anchor="start">targets Y</text>
+<path d="M1012 282V540" class="c d"/>
+<text x="1020" y="448" class="n" text-anchor="start">evaluation</text>
+<text x="1020" y="463" class="n" text-anchor="start">path</text>
+<rect x="735" y="540" width="135" height="46" rx="4" class="p"/>
+<text x="802.5" y="560.0" class="" text-anchor="middle">Cross-Entropy</text>
+<text x="802.5" y="577.0" class="" text-anchor="middle">Loss</text>
+<rect x="560" y="540" width="135" height="46" rx="4" class="p"/>
+<text x="627.5" y="560.0" class="" text-anchor="middle">Gradient</text>
+<text x="627.5" y="577.0" class="" text-anchor="middle">backpropagation</text>
+<rect x="385" y="540" width="135" height="46" rx="4" class="p"/>
+<text x="452.5" y="568.0" class="" text-anchor="middle">AdamW optimizer</text>
+<rect x="210" y="540" width="135" height="46" rx="4" class="p"/>
+<text x="277.5" y="560.0" class="" text-anchor="middle">Model weight</text>
+<text x="277.5" y="577.0" class="" text-anchor="middle">updates</text>
+<rect x="945" y="540" width="135" height="46" rx="4" class="p"/>
+<text x="1012.5" y="568.0" class="" text-anchor="middle">Validation loss</text>
+<text x="1012" y="603" class="n" text-anchor="middle">no weight updates</text>
+<rect x="210" y="610" width="135" height="40" rx="4" class="p"/>
+<text x="277.5" y="635.0" class="" text-anchor="middle">Checkpoints</text>
+<path d="M735 563H695" class="c d"/>
+<path d="M560 563H520" class="c d"/>
+<path d="M385 563H345" class="c d"/>
+<path d="M210 563H156V478H170" class="c d"/>
+<path d="M277 586V610" class="c d"/>
+<text x="178" y="494" class="n" text-anchor="start">update parameters</text>
+<text x="610" y="670" class="n" text-anchor="start">Inference path: autoregressive text generation</text>
+<path d="M345 630H587V686" class="c d"/>
+<text x="360" y="623" class="n" text-anchor="start">load trained weights</text>
+<rect x="170" y="686" width="135" height="46" rx="4" class="p"/>
+<text x="237.5" y="714.0" class="" text-anchor="middle">Prompt</text>
+<rect x="345" y="686" width="135" height="46" rx="4" class="i"/>
+<text x="412.5" y="706.0" class="" text-anchor="middle">Tokenizer</text>
+<text x="412.5" y="723.0" class="n" text-anchor="middle">encode</text>
+<rect x="520" y="686" width="135" height="46" rx="4" class="p"/>
+<text x="587.5" y="714.0" class="" text-anchor="middle">GPT</text>
+<rect x="695" y="686" width="190" height="46" rx="4" class="p"/>
+<text x="790.0" y="706.0" class="" text-anchor="middle">Next-token sampling</text>
+<text x="790.0" y="723.0" class="n" text-anchor="middle">Temperature / Top-k / Top-p</text>
+<rect x="925" y="686" width="155" height="46" rx="4" class="p"/>
+<text x="1002.5" y="706.0" class="" text-anchor="middle">Generated text</text>
+<text x="1002.5" y="723.0" class="n" text-anchor="middle">decoded by tokenizer</text>
+<path d="M305 709H345" class="c d"/>
+<path d="M480 709H520" class="c d"/>
+<path d="M655 709H695" class="c d"/>
+<path d="M885 709H925" class="c d"/>
+<path d="M790 732V746H587V732" class="c d"/>
+<text x="800" y="750" class="n" text-anchor="start">append token and repeat</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkZmI4YzBkZS1kMzk1LTQwMDQtYTVlZC05MjU5MWQ0MzAwYjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaErdzvLzRmG7cTLGQa+ZJxEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiZjRiNGQ0Yy04YWU0LTQ4OTYtOTg0OC1iZjU5YzU3OTc2NzJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopNVmZ21WArsWH/vCohi59wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg7i451wAuXAhbPjw6AnMdEk7zQbcZeWoFSnuCiMw7xJGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaN94Wasx0khIrRTg705FCgkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOWhRwDz024u5xTvxctE95Temjvo40oER4zvsDOJb2wiZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSxnZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmRmYjhjMGRlLWQzOTUtNDAwNC1hNWVkLTkyNTkxZDQzMDBiMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFlOTM0ODkwLTk2YzAtNGEwOS1hYzRkLWNjY2Y4ODUyMjA4OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDuLjnXAC5cCFs+PDoCcx0STvNBtxl5agVKe4KIzDvEkaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggWb3/PikL/7O7uXCs7zrnxuQhCcvLYpkAvQe2vqWmuf2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggKWiNSECJTKG70TEs9oEfdRWL4h4ROnx8umhY64Oe/wh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCLT1g+kbgxtCsQyeAls9xfFT3R4kyGBxZTaYShtOV70pokEB4Q0kjEpyiWjQl+WaiwFyVDELbjrPnnOE6BoVB8=</c2pa:manifest></metadata><circle cx="610" cy="398" r="6" class="l" style="fill:#FFF"/><text x="610" y="402" class="n" text-anchor="middle">+</text><circle cx="878" cy="398" r="6" class="l" style="fill:#FFF"/><text x="878" y="402" class="n" text-anchor="middle">+</text></svg>
