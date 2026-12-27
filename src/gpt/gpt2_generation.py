@@ -127,9 +127,7 @@ def generate_gpt2(
     if any(isinstance(token_id, bool) or not isinstance(token_id, int) for token_id in prompt):
         raise TypeError("Prompt token IDs must be integers.")
     if min(prompt) < 0 or max(prompt) >= model.config.vocab_size:
-        raise ValueError(
-            f"Prompt token IDs must be in [0, {model.config.vocab_size - 1}]."
-        )
+        raise ValueError(f"Prompt token IDs must be in [0, {model.config.vocab_size - 1}].")
     if isinstance(temperature, bool) or not isinstance(temperature, (int, float)):
         raise TypeError("temperature must be a finite positive number.")
     if not math.isfinite(float(temperature)) or temperature <= 0:
