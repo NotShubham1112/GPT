@@ -10,11 +10,11 @@ from pathlib import Path
 from typing import Any
 
 from gpt.config import GPTConfig
+from gpt.data.prepare import sha256_file
 from gpt.model import GPT
 from gpt.tokenizer import CharacterTokenizer
 from gpt.training import Trainer, TrainingConfig
 from gpt.training.reproducibility import seed_everything
-from gpt.data.prepare import sha256_file
 
 ROOT = Path(__file__).resolve().parents[1]
 
