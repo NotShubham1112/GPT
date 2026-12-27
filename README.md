@@ -2,7 +2,7 @@
 
 A reproducible, well-documented implementation of a GPT-style, decoder-only language model using PyTorch.
 
-> **Project status:** Milestones 0 and 1 are verified. Milestone 2 adds the decoder-only GPT model with tests and architecture documentation. Training, generation, evaluation, and checkpoints remain planned work.
+> **Project status:** Milestones 0–2 are implemented and verified locally. The repository includes the data/tokenizer pipeline, the decoder-only GPT model, tests, and architecture diagrams. Training, generation, evaluation, and checkpoints remain planned work.
 
 The goal is to understand and implement the complete language-modeling workflow—not just produce text from a Transformer: data preparation, tokenization, model architecture, training, checkpointing, generation, evaluation, and reproducible experiments.
 
@@ -10,6 +10,8 @@ The goal is to understand and implement the complete language-modeling workflow�
 
 ## Table of contents
 
+- [Getting started](#getting-started)
+- [Architecture diagrams](#architecture-diagrams)
 - [Project goals](#project-goals)
 - [Scope and non-goals](#scope-and-non-goals)
 - [Intended architecture](#intended-architecture)
@@ -51,6 +53,22 @@ uvx --from ruff==0.17.7 ruff format --check .
 
 PyTorch (2.16.0) and NumPy are locked runtime dependencies as of Milestone 2. CPU execution is supported; no GPU-specific configuration is required for the unit tests.
 
+## Architecture diagrams
+
+The diagrams below show the implemented data pipeline, tokenization and batching flow, and Transformer block. Their SVG sources are in [`docs/images/`](docs/images/).
+
+### Dataset preparation pipeline
+
+![Dataset preparation pipeline from pinned source to verified processed artifacts](docs/images/data_pipeline.svg)
+
+### Tokenization and next-token batching
+
+![Text encoded to token IDs and split into shifted input and target batches](docs/images/tokenizer_batching.svg)
+
+### Transformer block
+
+![Pre-LayerNorm Transformer block with causal attention, feed-forward network, and residual connections](docs/images/transformer_block.svg)
+
 ## Project goals
 
 This repository is intended to become a technical portfolio project that demonstrates the ability to:
@@ -91,11 +109,11 @@ This is an educational and engineering implementation. It must describe its actu
 
 ## Intended architecture
 
-The initial target is a **GPT-2-inspired decoder-only Transformer**, implemented incrementally and explained in the documentation. This is an architectural direction, not a claim that the repository already contains these components or reproduces the GPT-2 model.
+The implemented model is a **GPT-2-inspired decoder-only Transformer**, explained incrementally in the documentation. It is an educational implementation, not a reproduction of the GPT-2 model or its pretrained weights.
 
 Expected high-level data flow:
 
-\`text → tokenizer → token IDs → token embeddings + position information → Transformer blocks → vocabulary logits → next-token sampling\`
+`text → tokenizer → token IDs → token embeddings + position information → Transformer blocks → vocabulary logits → next-token sampling`
 
 ### Core components
 
@@ -147,7 +165,7 @@ A tokenizer is part of the model interface: its identity and configuration must 
 
 The following is the **target structure**. Directories and files should be introduced as their corresponding milestones are implemented; do not create empty modules merely to make the tree look complete.
 
-\`\`\`text
+```text
 GPT/
 ├── README.md
 ├── LICENSE
@@ -172,6 +190,10 @@ GPT/
 │   ├── training.md
 │   ├── evaluation.md
 │   ├── reproduction.md
+│   ├── images/
+│   │   ├── data_pipeline.svg
+│   │   ├── tokenizer_batching.svg
+│   │   └── transformer_block.svg
 │   ├── decisions/
 │   └── experiments/
 │
@@ -202,6 +224,7 @@ GPT/
 │   ├── test_data.py
 │   ├── test_attention.py
 │   ├── test_model.py
+│   ├── test_package.py
 │   └── test_training.py
 │
 ├── notebooks/
@@ -213,7 +236,7 @@ GPT/
 │
 └── checkpoints/
     └── .gitkeep
-\`\`\`
+```
 
 The final layout may evolve. Prefer a small number of cohesive modules over premature abstraction.
 
@@ -230,7 +253,7 @@ The final layout may evolve. Prefer a small number of cohesive modules over prem
 
 ### Tensor-shape clarity
 
-Document expected tensor shapes at important boundaries. For example, a batch of token IDs should have shape \`(batch_size, sequence_length)\`; model logits should expose the batch, sequence, and vocabulary dimensions.
+Document expected tensor shapes at important boundaries. For example, a batch of token IDs should have shape `(batch_size, sequence_length)`; model logits should expose the batch, sequence, and vocabulary dimensions.
 
 Use assertions or validation for invalid dimensions, incompatible head/embedding sizes, out-of-vocabulary token IDs, and context-window violations.
 
@@ -238,7 +261,7 @@ Use assertions or validation for invalid dimensions, incompatible head/embedding
 
 PyTorch is the tensor and automatic-differentiation framework. The core GPT architecture must be implemented in this repository rather than imported from a pretrained-model implementation.
 
-Using standard PyTorch components such as \`nn.Module\`, \`nn.Embedding\`, \`nn.Linear\`, \`nn.LayerNorm\`, optimizers, and tensor operations is expected. Any higher-level library used for tokenization, logging, or data access must be justified and documented.
+Using standard PyTorch components such as `nn.Module`, `nn.Embedding`, `nn.Linear`, `nn.LayerNorm`, optimizers, and tensor operations is expected. Any higher-level library used for tokenization, logging, or data access must be justified and documented.
 
 ### Configuration
 
@@ -250,9 +273,9 @@ Using standard PyTorch components such as \`nn.Module\`, \`nn.Embedding\`, \`nn.
 
 ### Dependencies and environment
 
-- Use \`pyproject.toml\` as the dependency and project configuration source.
-- Use \`uv\` to manage the environment and lock dependencies in \`uv.lock\`.
-- Do not manually edit the lockfile; regenerate it with the appropriate \`uv\` command after dependency changes.
+- Use `pyproject.toml` as the dependency and project configuration source.
+- Use `uv` to manage the environment and lock dependencies in `uv.lock`.
+- Do not manually edit the lockfile; regenerate it with the appropriate `uv` command after dependency changes.
 - Keep runtime dependencies minimal. Put project development tools in the appropriate dependency group; CI-only tools may be provided by pinned GitHub Actions.
 - Document supported Python and PyTorch versions. Do not claim compatibility with untested environments.
 
@@ -299,7 +322,7 @@ Do not promise bit-for-bit identical training across different GPU models, drive
 ### Data management
 
 - Do not commit large datasets, generated token caches, or model checkpoints to Git.
-- Keep download/preparation instructions and dataset attribution in \`data/README.md\` or \`docs/dataset.md\`.
+- Keep download/preparation instructions and dataset attribution in `data/README.md` or `docs/dataset.md`.
 - Respect dataset licenses and usage terms.
 - Make dataset preparation repeatable and validate the resulting files.
 - Record a dataset checksum or immutable revision whenever feasible.
@@ -337,7 +360,7 @@ Smoke tests must use tiny data and settings; they should not download a large co
 
 ### Code quality
 
-Use automated formatting, linting, and tests. The exact tools and commands should be defined in \`pyproject.toml\` and documented once the project bootstrap is implemented.
+Use automated formatting, linting, and tests. The exact tools and commands should be defined in `pyproject.toml` and documented once the project bootstrap is implemented.
 
 A change is not complete merely because it runs locally once. Include relevant automated tests and state exactly what was run.
 
@@ -354,7 +377,7 @@ This project values honest, inspectable results over impressive-looking claims.
 - Do not describe a model as converged or well-trained based only on a short smoke test.
 - Keep generated samples reproducible by recording the checkpoint, prompt, decoding settings, and random seed.
 
-Use experiment notes in \`docs/experiments/\` or \`experiments/results/\`. Large binary artifacts should be stored outside Git, with stable links or instructions and checksums recorded where possible.
+Use experiment notes in `docs/experiments/` or `experiments/results/`. Large binary artifacts should be stored outside Git, with stable links or instructions and checksums recorded where possible.
 
 ## Roadmap and acceptance criteria
 
@@ -378,7 +401,7 @@ The project progresses through the following milestones. Check an item only when
 - [x] Build reproducible next-token input/target batches using an explicit random-number generator.
 - [x] Record dataset provenance, preprocessing settings, and artifact checksums.
 
-**Exit criteria:** A fresh checkout can download and checksum-verify the default corpus, recreate all processed artifacts, and pass tokenizer, splitting, and batching tests. The first full corpus preparation still needs to be run locally.
+**Exit criteria:** A fresh checkout can download and checksum-verify the default corpus, recreate all processed artifacts, and pass tokenizer, splitting, and batching tests. The full corpus preparation has been run locally and produced the expected train/validation splits, tokenizer, and manifest.
 
 ### Milestone 2 — GPT model
 
@@ -457,15 +480,15 @@ As the project grows, maintain:
 
 | Document | What it should explain |
 | --- | --- |
-| \`docs/architecture.md\` | GPT data flow, equations, modules, tensor shapes, and design decisions. |
-| \`docs/tokenizer.md\` | Vocabulary, encoding/decoding, special tokens, and tokenizer artifacts. |
-| \`docs/dataset.md\` | Data source, license, preparation, validation, split, and provenance. |
-| \`data/README.md\` | Starter corpus source, licensing caveats, generated files, and data management. |
-| \`docs/training.md\` | Objective, optimizer, schedule, precision, checkpointing, and logs. |
-| \`docs/evaluation.md\` | Metrics, evaluation protocol, sampling, and known limitations. |
-| \`docs/reproduction.md\` | Exact environment setup and commands to reproduce a run. |
-| \`docs/decisions/\` | Significant architecture and engineering decisions. |
-| \`docs/experiments/\` | Experiment hypotheses, configurations, results, and conclusions. |
+| `docs/architecture.md` | GPT data flow, equations, modules, tensor shapes, and design decisions. |
+| `docs/tokenizer.md` | Vocabulary, encoding/decoding, special tokens, and tokenizer artifacts. |
+| `docs/dataset.md` | Data source, license, preparation, validation, split, and provenance. |
+| `data/README.md` | Starter corpus source, licensing caveats, generated files, and data management. |
+| `docs/training.md` | Objective, optimizer, schedule, precision, checkpointing, and logs. |
+| `docs/evaluation.md` | Metrics, evaluation protocol, sampling, and known limitations. |
+| `docs/reproduction.md` | Exact environment setup and commands to reproduce a run. |
+| `docs/decisions/` | Significant architecture and engineering decisions. |
+| `docs/experiments/` | Experiment hypotheses, configurations, results, and conclusions. |
 
 Keep the README focused on the project's purpose, current capabilities, setup entry point, and navigation. Put detailed mathematical explanations and procedures in the relevant documents.
 
@@ -530,7 +553,7 @@ Do not rewrite unrelated modules or reformat the entire repository without a cle
 
 ### 6. Dependency and security discipline
 
-- Update \`pyproject.toml\` and regenerate \`uv.lock\` together when dependencies change.
+- Update `pyproject.toml` and regenerate `uv.lock` together when dependencies change.
 - Explain why each new dependency is needed.
 - Never commit API keys, passwords, tokens, private datasets, or machine-specific secrets.
 - Do not execute destructive commands or discard user changes without explicit authorization.
@@ -579,6 +602,6 @@ These references provide the conceptual foundation. They are not dependencies an
 
 - **Milestone 0 — Repository foundation:** Verified by the user's Windows PowerShell run and GitHub Actions on Python 3.11, 3.12, and 3.13.
 - **Milestone 1 — Data and tokenizer:** Implemented and verified locally. Tiny Shakespeare was downloaded and checksum-verified (1,115,394 characters, 65-character vocabulary); the processed train/validation splits, tokenizer, and manifest were written successfully.
-- **Milestone 2 — GPT model:** Implemented and verified locally. On Windows 11 with Python 3.13.12 and PyTorch 2.16.0 (CPU), all 45 unit tests pass, including forward and backward passes on a tiny batch; Ruff lint and formatting checks pass. Architecture details are in [docs/architecture.md](docs/architecture.md).
+- **Milestone 2 — GPT model:** Implemented and verified locally. On Windows 11 with Python 3.13.12 and PyTorch 2.16.0 (CPU), all 45 unit tests pass, including forward and backward passes on a tiny batch; Ruff lint and formatting checks pass. Architecture details are in [docs/architecture.md](docs/architecture.md), and the diagrams are in [Architecture diagrams](#architecture-diagrams).
 
 The training loop, checkpointing, generation, evaluation, and experiments are not implemented yet. The next task is **Milestone 3: training and checkpoints**. See [docs/architecture.md](docs/architecture.md) for model equations, tensor shapes, and design decisions.
