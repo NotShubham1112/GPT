@@ -59,9 +59,13 @@ def main() -> int:
 
         device = _resolve_device(args.device)
         checkpoint_path = _resolve_from_root(args.checkpoint)
-        model, tokenizer, tokenizer_sha256, checkpoint_sha256, payload = (
-            load_gpt2_checkpoint_model(checkpoint_path, device=device)
-        )
+        (
+            model,
+            tokenizer,
+            tokenizer_sha256,
+            checkpoint_sha256,
+            payload,
+        ) = load_gpt2_checkpoint_model(checkpoint_path, device=device)
         prompt_ids = tokenizer.encode(args.prompt)
         if not prompt_ids:
             raise ValueError("--prompt must encode to at least one GPT-2 token.")
