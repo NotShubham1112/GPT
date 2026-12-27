@@ -36,11 +36,10 @@ class FakeGPT2Encoding:
             if GPT2Tokenizer.eot_token not in allowed_special:
                 raise ValueError("disallowed special token")
             return [self.eot_token]
-        return [ord(character) for character in text]
+        return list(text.encode("utf-8"))
 
     def decode(self, tokens: list[int], errors: str = "replace") -> str:
-        del errors
-        return "".join(chr(token_id) for token_id in tokens)
+        return bytes(tokens).decode("utf-8", errors=errors)
 
     def decode_bytes(self, tokens: list[int]) -> bytes:
         return bytes(token_id % 256 for token_id in tokens)
@@ -58,7 +57,7 @@ class GPT2TokenizerTests(unittest.TestCase):
 
     def test_encode_delegates_text_without_normalization(self) -> None:
         text = " Hello, 世界!\n"
-        self.assertEqual(self.tokenizer.encode(text), [ord(character) for character in text])
+        self.assertEqual(self.tokenizer.encode(text), list(text.encode("utf-8")))
         self.assertEqual(self.encoding.last_allowed_special, frozenset())
 
     def test_eot_is_disallowed_by_default(self) -> None:
