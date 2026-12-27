@@ -122,6 +122,18 @@ class GPT2EvaluationConfigTests(unittest.TestCase):
                 GPT2EvaluationConfig(**values)
 
 
+class SmallFakeTokenizer:
+    vocab_size = 32
+    eot_token_id = 31
+
+    def encode(self, text: str, *, allow_eot: bool = False) -> list[int]:
+        del allow_eot
+        return [ord(character) % self.vocab_size for character in text]
+
+    def decode(self, token_ids: list[int]) -> str:
+        return " ".join(str(token_id) for token_id in token_ids)
+
+
 class GPT2CrossEntropyTests(unittest.TestCase):
     def test_matches_manual_loss_and_counts_shifted_targets(self) -> None:
         torch.manual_seed(3)
@@ -173,7 +185,7 @@ class GPT2CrossEntropyTests(unittest.TestCase):
 class GPT2PromptGenerationTests(unittest.TestCase):
     def test_generations_are_repeatable_and_use_distinct_prompt_seeds(self) -> None:
         model = make_model()
-        tokenizer = FakeTokenizer()
+        tokenizer = SmallFakeTokenizer()
         options = {
             "max_new_tokens": 2,
             "temperature": 0.8,
