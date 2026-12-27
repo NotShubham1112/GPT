@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
@@ -114,7 +115,10 @@ def evaluate_gpt2_cross_entropy(
 
     Each input window has sequence_length tokens and GPT-2's internally shifted
     loss scores sequence_length - 1 targets. Adjacent windows start that many
-    tokens apart, so every evaluated target is counted exactly once.
+    tokens apart, so every evaluated target is counted exactly once. If the
+    stream length minus one is not divisible by sequence_length - 1, a final
+    full-context window scores only the remaining trailing targets using
+    ignore_index=-100 masking on earlier positions.
     """
     if isinstance(batch_size, bool) or not isinstance(batch_size, int) or batch_size <= 0:
         raise ValueError("batch_size must be a positive integer.")
@@ -145,10 +149,15 @@ def evaluate_gpt2_cross_entropy(
         raise ValueError("sequence_length cannot exceed the model context_length.")
 
     stride = sequence_length - 1
-    available_windows = (int(tokens.size) - 1) // stride
+    total_targets = int(tokens.size) - 1
+    full_windows = total_targets // stride
+    remainder = total_targets % stride
+    available_windows = full_windows + (1 if remainder > 0 else 0)
     window_count = available_windows
     if max_batches is not None:
         window_count = min(available_windows, max_batches * batch_size)
+    include_partial = remainder > 0 and window_count == available_windows
+    full_window_count = window_count - 1 if include_partial else window_count
 
     target_device = next(model.parameters()).device if device is None else torch.device(device)
     model.to(target_device)
@@ -157,8 +166,8 @@ def evaluate_gpt2_cross_entropy(
     total_loss = 0.0
     targets_evaluated = 0
     try:
-        for batch_start in range(0, window_count, batch_size):
-            batch_end = min(batch_start + batch_size, window_count)
+        for batch_start in range(0, full_window_count, batch_size):
+            batch_end = min(batch_start + batch_size, full_window_count)
             starts = [window_index * stride for window_index in range(batch_start, batch_end)]
             batch_array = np.stack(
                 [tokens[start : start + sequence_length] for start in starts]
@@ -174,6 +183,22 @@ def evaluate_gpt2_cross_entropy(
             batch_target_count = len(starts) * stride
             total_loss += loss_value * batch_target_count
             targets_evaluated += batch_target_count
+
+        if include_partial:
+            tail_start = int(tokens.size) - sequence_length
+            tail_array = np.asarray(tokens[tail_start : tail_start + sequence_length], dtype=np.int64)
+            inputs = torch.as_tensor(tail_array, dtype=torch.long, device=target_device).unsqueeze(0)
+            labels = inputs.clone()
+            labels[:, : sequence_length - remainder] = -100
+            result = model(inputs, labels)
+            if not isinstance(result, tuple):
+                raise RuntimeError("GPT-2 did not return a loss when labels were supplied.")
+            _, loss = result
+            loss_value = float(loss.detach().float().item())
+            if not math.isfinite(loss_value):
+                raise FloatingPointError("GPT-2 evaluation loss became non-finite.")
+            total_loss += loss_value * remainder
+            targets_evaluated += remainder
     finally:
         model.train(was_training)
 
@@ -241,6 +266,16 @@ def evaluate_gpt2_prompt_generations(
             }
         )
     return records
+
+
+def _resolve_validation_files(data_dir: Path) -> list[str]:
+    """Read actual validation artifact filename(s) from the dataset manifest."""
+    manifest_path = data_dir / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("schema_version") == 2:
+        val_shards = manifest.get("shards", {}).get("validation", [])
+        return [str(entry["filename"]) for entry in val_shards]
+    return ["validation.bin"]
 
 
 def evaluate_gpt2_checkpoints(
@@ -322,12 +357,16 @@ def evaluate_gpt2_checkpoints(
             }
         )
 
+    validation_files = _resolve_validation_files(directory)
     return {
         "schema_version": GPT2_EVALUATION_SCHEMA_VERSION,
         "device": str(target_device),
         "dataset": {
             "data_dir": str(directory),
-            "validation_file": "validation.bin",
+            "validation_file": validation_files[0]
+            if len(validation_files) == 1
+            else validation_files,
+            "validation_files": validation_files,
             "train_token_count": len(train_tokens),
             "validation_token_count": len(validation_tokens),
             "tokenizer_sha256": tokenizer_sha256,

@@ -154,7 +154,7 @@ class GPT2CrossEntropyTests(unittest.TestCase):
         expected = float(expected_loss.item())
         self.assertAlmostEqual(result["cross_entropy_loss"], expected, places=6)
         self.assertAlmostEqual(result["perplexity"], math.exp(expected), places=5)
-        self.assertEqual(result["available_windows"], 6)
+        self.assertEqual(result["available_windows"], 7)
         self.assertEqual(result["windows_evaluated"], 2)
         self.assertEqual(result["target_tokens_evaluated"], 6)
 
@@ -166,8 +166,35 @@ class GPT2CrossEntropyTests(unittest.TestCase):
         second = evaluate_gpt2_cross_entropy(model, tokens, sequence_length=4, batch_size=2)
         self.assertEqual(first, second)
         self.assertTrue(model.training)
-        self.assertEqual(first["available_windows"], 6)
-        self.assertEqual(first["target_tokens_evaluated"], 18)
+        self.assertEqual(first["available_windows"], 7)
+        self.assertEqual(first["windows_evaluated"], 7)
+        self.assertEqual(first["target_tokens_evaluated"], 19)
+
+    def test_partial_trailing_window_matches_manual_masked_loss(self) -> None:
+        torch.manual_seed(11)
+        model = make_model()
+        model.eval()
+        tokens = np.asarray([index % 32 for index in range(20)], dtype=np.uint16)
+        result = evaluate_gpt2_cross_entropy(
+            model,
+            tokens,
+            batch_size=2,
+            sequence_length=4,
+            device="cpu",
+        )
+        full_starts = [0, 3, 6, 9, 12, 15]
+        full_inputs = torch.tensor(
+            [tokens[start : start + 4].astype(np.int64) for start in full_starts]
+        )
+        _, full_loss = model(full_inputs, full_inputs)
+        tail_inputs = torch.tensor([tokens[16:20].astype(np.int64)])
+        tail_labels = tail_inputs.clone()
+        tail_labels[:, :3] = -100
+        _, tail_loss = model(tail_inputs, tail_labels)
+        expected = (float(full_loss.item()) * 18 + float(tail_loss.item()) * 1) / 19
+        self.assertAlmostEqual(result["cross_entropy_loss"], expected, places=6)
+        self.assertAlmostEqual(result["perplexity"], math.exp(expected), places=5)
+        self.assertEqual(result["target_tokens_evaluated"], 19)
 
     def test_rejects_short_invalid_or_out_of_range_streams(self) -> None:
         model = make_model()
@@ -255,11 +282,68 @@ class GPT2CheckpointEvaluationTests(unittest.TestCase):
                 first["dataset"]["tokenizer_sha256"],
                 gpt2_tokenizer_fingerprint(tokenizer),
             )
+            self.assertEqual(first["dataset"]["validation_file"], "validation.bin")
+            self.assertEqual(first["dataset"]["validation_files"], ["validation.bin"])
             result = first["results"][0]
             self.assertEqual(result["checkpoint"]["global_step"], 12)
             self.assertEqual(result["held_out"]["windows_evaluated"], 2)
             self.assertEqual(result["held_out"]["target_tokens_evaluated"], 14)
             self.assertEqual(len(result["prompt_generations"]), 2)
+
+    def test_records_sharded_validation_filenames_for_schema_v2(self) -> None:
+        from gpt.data.prepare_fineweb_edu import (
+            FineWebEduFilterConfig,
+            prepare_fineweb_edu_dataset,
+        )
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            tokenizer = FakeTokenizer()
+            records = [
+                {
+                    "id": f"doc-{i}",
+                    "text": f"Evaluation shard metadata test {i}. " * 4,
+                    "score": 3.0,
+                    "language": "en",
+                }
+                for i in range(40)
+            ]
+            processed = root / "sharded"
+            prepare_fineweb_edu_dataset(
+                processed,
+                records=records,
+                filter_config=FineWebEduFilterConfig(min_chars=10, language="en"),
+                validation_fraction=0.25,
+                split_seed=1337,
+                shard_size_tokens=100_000,
+                tokenizer=tokenizer,
+            )
+            model = make_model(vocab_size=tokenizer.vocab_size)
+            manifest_sha256 = hashlib.sha256((processed / "manifest.json").read_bytes()).hexdigest()
+            checkpoint = root / "checkpoint.pt"
+            write_checkpoint(
+                checkpoint,
+                model,
+                tokenizer_sha256=gpt2_tokenizer_fingerprint(tokenizer),
+                manifest_sha256=manifest_sha256,
+            )
+            report = evaluate_gpt2_checkpoints(
+                [checkpoint],
+                data_dir=processed,
+                config=GPT2EvaluationConfig(
+                    prompts=("GPT",),
+                    batch_size=1,
+                    sequence_length=8,
+                    max_eval_batches=1,
+                    max_new_tokens=1,
+                    top_k=2,
+                    seed=5,
+                ),
+                device="cpu",
+                tokenizer=tokenizer,
+            )
+            self.assertEqual(report["dataset"]["validation_file"], "validation_00000.bin")
+            self.assertEqual(report["dataset"]["validation_files"], ["validation_00000.bin"])
 
     def test_rejects_checkpoint_from_another_manifest(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
