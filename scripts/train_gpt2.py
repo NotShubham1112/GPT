@@ -78,8 +78,8 @@ def main() -> int:
         training_config = TrainingConfig.from_dict(training_values)
 
         data_dir = _resolve_from_root(Path(payload["data"]["processed_dir"]))
-        train_tokens, validation_tokens, tokenizer_hash, manifest_hash = (
-            load_gpt2_token_streams(data_dir, vocab_size=model_config.vocab_size)
+        train_tokens, validation_tokens, tokenizer_hash, manifest_hash = load_gpt2_token_streams(
+            data_dir, vocab_size=model_config.vocab_size
         )
         if training_config.sequence_length > model_config.context_length:
             raise ValueError("training.sequence_length exceeds model.context_length.")
