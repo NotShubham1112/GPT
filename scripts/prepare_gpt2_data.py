@@ -22,11 +22,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     args = build_parser().parse_args()
-    input_paths = [
-        Path(match)
-        for pattern in args.inputs
-        for match in (glob.glob(pattern) or [pattern])
-    ]
+    input_paths = []
+    for pattern in args.inputs:
+        matches = glob.glob(pattern) or [pattern]
+        input_paths.extend(Path(match) for match in matches)
+
     manifest = prepare_gpt2_dataset(
         input_paths,
         args.output_dir,
