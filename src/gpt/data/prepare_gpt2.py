@@ -79,7 +79,8 @@ def prepare_gpt2_dataset(
     ]
 
     def encode_document(path: Path) -> list[int]:
-        text = path.read_text(encoding="utf-8")
+        with path.open("r", encoding="utf-8", newline="") as file:
+            text = file.read()
         ids = active_tokenizer.encode(text)
         ids.append(active_tokenizer.eot_token_id)
         return ids
@@ -104,14 +105,16 @@ def prepare_gpt2_dataset(
         with temporary_path.open("wb") as stream:
             for path in paths:
                 encoded = encode_document(path)
-                np.asarray(encoded, dtype=np.uint16).tofile(stream)
+                np.asarray(encoded, dtype="<u2").tofile(stream)
                 written_tokens += len(encoded)
-        if written_tokens != token_count:
+        if written_tokens != token_count or any(
+            _sha256(path) != record["sha256"] for path, record in zip(paths, source_records)
+        ):
             raise RuntimeError(
-                "Source files changed between tokenization passes; dataset was not finalized."
+                "Source files changed during preparation; dataset was not finalized."
             )
 
-        tokens = np.memmap(temporary_path, dtype=np.uint16, mode="r", shape=(token_count,))
+        tokens = np.memmap(temporary_path, dtype="<u2", mode="r", shape=(token_count,))
         tokens[:split_index].tofile(train_temporary)
         tokens[split_index:].tofile(validation_temporary)
         del tokens
@@ -139,7 +142,7 @@ def prepare_gpt2_dataset(
             "validation_tokens": validation_count,
         },
         "tokenizer": active_tokenizer.to_dict(),
-        "storage": {"dtype": "uint16", "byte_order": "native"},
+        "storage": {"dtype": "uint16", "byte_order": "little"},
         "artifacts": {
             train_path.name: {
                 "sha256": _sha256(train_path),
