@@ -2,7 +2,7 @@
 
 A reproducible, well-documented implementation of a GPT-style, decoder-only language model using PyTorch.
 
-> **Project status:** Foundation implementation is in place; clean-install and CI verification are pending. The package scaffold, locked environment, smoke test, and CI quality workflow are committed. The GPT model, dataset pipeline, training, generation, and evaluation are planned work and are not implemented yet.
+> **Project status:** Milestone 0 is verified on Windows and GitHub Actions. Milestone 1 now includes a character tokenizer, deterministic splitting, next-token batch construction, and a checksum-verified dataset preparation pipeline. GPT model implementation, training, generation, and evaluation remain planned.
 
 The goal is to understand and implement the complete language-modeling workflow—not just produce text from a Transformer: data preparation, tokenization, model architecture, training, checkpointing, generation, evaluation, and reproducible experiments.
 
@@ -41,12 +41,15 @@ uv sync --locked
 # Run the smoke tests.
 uv run python -m unittest discover -s tests -v
 
+# Download and prepare the Tiny Shakespeare starter corpus.
+uv run python scripts/prepare_data.py
+
 # Run the same lint and formatting checks used in CI.
 uvx --from ruff==0.17.7 ruff check .
 uvx --from ruff==0.17.7 ruff format --check .
 ```
 
-The initial environment intentionally has no PyTorch dependency yet. PyTorch will be added and locked when the model implementation milestone begins, so the foundation checks stay lightweight.
+The initial environment intentionally has no PyTorch dependency yet. Milestones 0 and 1 use only the Python standard library; PyTorch will be added and locked when the GPT model implementation begins.
 
 ## Project goals
 
@@ -196,6 +199,7 @@ GPT/
 │
 ├── tests/
 │   ├── test_tokenizer.py
+│   ├── test_data.py
 │   ├── test_attention.py
 │   ├── test_model.py
 │   └── test_training.py
@@ -368,13 +372,13 @@ The project progresses through the following milestones. Check an item only when
 
 ### Milestone 1 — Data and tokenizer baseline
 
-- [ ] Select and document a small, appropriately licensed starter corpus.
-- [ ] Implement deterministic dataset preparation and train/validation splitting.
-- [ ] Implement a character-level tokenizer with encode/decode tests.
-- [ ] Build batches of input tokens and next-token targets.
-- [ ] Record dataset provenance and preprocessing details.
+- [x] Select and document a small starter corpus with source attribution and explicit licensing caveats.
+- [x] Implement checksum-verified dataset preparation and contiguous train/validation splitting.
+- [x] Implement a deterministic character-level tokenizer with encode/decode and serialization tests.
+- [x] Build reproducible next-token input/target batches using an explicit random-number generator.
+- [x] Record dataset provenance, preprocessing settings, and artifact checksums.
 
-**Exit criteria:** A fresh run can recreate the prepared small dataset and pass tokenizer and batching tests.
+**Exit criteria:** A fresh checkout can download and checksum-verify the default corpus, recreate all processed artifacts, and pass tokenizer, splitting, and batching tests. The first full corpus preparation still needs to be run locally.
 
 ### Milestone 2 — GPT model
 
@@ -456,6 +460,7 @@ As the project grows, maintain:
 | \`docs/architecture.md\` | GPT data flow, equations, modules, tensor shapes, and design decisions. |
 | \`docs/tokenizer.md\` | Vocabulary, encoding/decoding, special tokens, and tokenizer artifacts. |
 | \`docs/dataset.md\` | Data source, license, preparation, validation, split, and provenance. |
+| \`data/README.md\` | Starter corpus source, licensing caveats, generated files, and data management. |
 | \`docs/training.md\` | Objective, optimizer, schedule, precision, checkpointing, and logs. |
 | \`docs/evaluation.md\` | Metrics, evaluation protocol, sampling, and known limitations. |
 | \`docs/reproduction.md\` | Exact environment setup and commands to reproduce a run. |
@@ -572,6 +577,8 @@ These references provide the conceptual foundation. They are not dependencies an
 
 ## Current status
 
-The **Milestone 0 implementation** is committed. The local validation completed so far includes an offline lockfile consistency check, Python syntax compilation, and the package smoke test using the source tree. GitHub Actions has accepted the CI workflow and its clean-install / Python 3.11–3.13 checks are pending. Milestone 0 should only be marked verified after that workflow passes.
+**Milestone 0 — Repository foundation:** Verified by the user's Windows PowerShell run and GitHub Actions on Python 3.11, 3.12, and 3.13.
 
-The GPT model, data pipeline, training loop, generation, evaluation, checkpoints, and benchmark results are not implemented yet. Once CI passes, the next task is **Milestone 1: data and tokenizer baseline**.
+**Milestone 1 — Data and tokenizer:** Implementation is committed. It includes a character-level tokenizer, versioned tokenizer serialization, deterministic contiguous splitting, next-token input/target batch sampling, a pinned Tiny Shakespeare downloader with SHA-256 verification, generated-artifact manifests, and unit tests. The first full dataset download and preparation should now be run locally using the command above.
+
+The GPT architecture, PyTorch training loop, generation, evaluation, checkpoints, and benchmark results are not implemented yet. The next task after validating the data artifacts is **Milestone 2: GPT model implementation**.
