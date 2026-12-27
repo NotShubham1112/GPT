@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import json
 from pathlib import Path
 
@@ -13,7 +14,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Prepare deterministic GPT-2 train/validation token streams."
     )
-    parser.add_argument("inputs", nargs="+", type=Path, help="UTF-8 .txt source files.")
+    parser.add_argument("inputs", nargs="+", help="UTF-8 .txt paths or shell-style globs.")
     parser.add_argument("--output-dir", type=Path, default=Path("data/gpt2"))
     parser.add_argument("--validation-fraction", type=float, default=0.01)
     return parser
@@ -21,8 +22,13 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     args = build_parser().parse_args()
+    input_paths = [
+        Path(match)
+        for pattern in args.inputs
+        for match in (glob.glob(pattern) or [pattern])
+    ]
     manifest = prepare_gpt2_dataset(
-        args.inputs,
+        input_paths,
         args.output_dir,
         validation_fraction=args.validation_fraction,
     )
