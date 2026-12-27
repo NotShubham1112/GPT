@@ -126,6 +126,20 @@ class GPT2LMHeadModelTests(unittest.TestCase):
         changed_logits = self.model(changed_future)
         torch.testing.assert_close(first_logits[:, :2], changed_logits[:, :2])
 
+    def test_residual_projections_use_gpt2_scaled_initialization(self) -> None:
+        expected_std = self.config.initializer_range / math.sqrt(2 * self.config.num_layers)
+        for block in self.model.h:
+            self.assertAlmostEqual(
+                float(block.attn.c_proj.weight.std().item()),
+                expected_std,
+                delta=expected_std * 0.15,
+            )
+            self.assertAlmostEqual(
+                float(block.mlp.c_proj.weight.std().item()),
+                expected_std,
+                delta=expected_std * 0.15,
+            )
+
     def test_layer_norm_epsilon_and_bias_initialization(self) -> None:
         for module in self.model.modules():
             if isinstance(module, nn.LayerNorm):
