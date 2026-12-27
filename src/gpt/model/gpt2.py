@@ -196,9 +196,12 @@ class GPT2LMHeadModel(nn.Module):
             raise ValueError(
                 f"labels must have shape {tuple(expected_shape)}, got {tuple(labels.shape)}."
             )
-        valid_labels = labels[labels != -100]
+        shifted_labels = labels[:, 1:]
+        valid_labels = shifted_labels[shifted_labels != -100]
         if valid_labels.numel() == 0:
-            raise ValueError("labels must contain at least one non-ignored target token.")
+            raise ValueError(
+                "labels must contain at least one non-ignored next-token target after shifting."
+            )
         minimum = int(valid_labels.min().item())
         maximum = int(valid_labels.max().item())
         if minimum < 0 or maximum >= self.config.vocab_size:
