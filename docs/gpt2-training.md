@@ -42,7 +42,7 @@ or use a smaller test configuration if the first allocation fails.
 The first run should be a short smoke test, for example:
 
 ```powershell
-uv run python scripts/train_gpt2.py --config configs/gpt2-124m-colab.toml --max-steps 2 --device cpu --run-dir runs/gpt2-cpu-smoke
+uv run python scripts/train_gpt2.py --config configs/gpt2-124m-colab.toml --max-steps 2 --warmup-steps 0 --device cpu --run-dir runs/gpt2-cpu-smoke
 ```
 
 The 124M CPU smoke is for pipeline correctness only and will be slow. It is not
