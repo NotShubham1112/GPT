@@ -219,7 +219,9 @@ def _validate_split_and_shard_params(
         raise ValueError("validation_fraction must be finite and strictly between 0 and 1.")
     if isinstance(shard_size_tokens, bool) or shard_size_tokens <= 0:
         raise ValueError("shard_size_tokens must be a positive integer.")
-    if max_train_tokens is not None and (isinstance(max_train_tokens, bool) or max_train_tokens <= 0):
+    if max_train_tokens is not None and (
+        isinstance(max_train_tokens, bool) or max_train_tokens <= 0
+    ):
         raise ValueError("max_train_tokens must be a positive integer when provided.")
     if max_validation_tokens is not None and (
         isinstance(max_validation_tokens, bool) or max_validation_tokens <= 0
@@ -310,7 +312,10 @@ def prepare_fineweb_edu_dataset(
 
     try:
         for row in stream:
-            train_full = max_train_tokens is not None and train_writer.total_tokens >= max_train_tokens
+            train_full = (
+                max_train_tokens is not None
+                and train_writer.total_tokens >= max_train_tokens
+            )
             val_full = (
                 max_validation_tokens is not None
                 and val_writer.total_tokens >= max_validation_tokens
@@ -344,7 +349,10 @@ def prepare_fineweb_edu_dataset(
 
             if active_filters.language is not None:
                 language = row.get("language")
-                if language is not None and str(language).lower() != active_filters.language.lower():
+                if (
+                    language is not None
+                    and str(language).lower() != active_filters.language.lower()
+                ):
                     stats["dropped_language"] += 1
                     continue
 
