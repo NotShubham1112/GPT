@@ -243,7 +243,6 @@ def evaluate_gpt2_prompt_generations(
     return records
 
 
-@torch.inference_mode()
 def evaluate_gpt2_checkpoints(
     checkpoint_paths: Sequence[str | Path],
     *,
