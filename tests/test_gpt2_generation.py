@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import dataclasses
+from collections.abc import Sequence
 import tempfile
 import unittest
 from pathlib import Path
@@ -28,7 +29,7 @@ class FakeTokenizer:
         del allow_eot
         return [ord(character) % self.vocab_size for character in text]
 
-    def decode(self, token_ids: list[int]) -> str:
+    def decode(self, token_ids: Sequence[int]) -> str:
         return " ".join(str(token_id) for token_id in token_ids)
 
     def to_dict(self) -> dict[str, Any]:
